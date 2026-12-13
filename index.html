@@ -503,7 +503,7 @@ map.fitBounds(L.latLngBounds(pts),{padding:[36,36],maxZoom:16});
 };
 if(window.L){
 map=L.map('map',{scrollWheelZoom:false,tap:true}).setView([50.058,19.940],14);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:20,subdomains:'abcd',attribution:'© OpenStreetMap © CARTO'}).addTo(map);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
 L.marker([hp[1],hp[2]],{icon:L.divIcon({className:'',html:'<div class="pin" style="background:#222">H</div>',iconSize:[30,30],iconAnchor:[15,15]})}).addTo(map).bindPopup(`<b>${hp[0]}</b><br>ul. Skłodowskiej-Curie 6<br><a class="btn pri sm" href="${dir('hotel')}" target="_blank" rel="noopener">Y aller</a>`);
 for(const s of stops){const p=P[s.pl];
 const m=L.marker([p[1],p[2]],{title:s.h,icon:L.divIcon({className:'',html:`<div class="pin" style="background:${color[s.d]}">${s.n}</div>`,iconSize:[30,30],iconAnchor:[15,15]})});
