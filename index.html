@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
@@ -90,11 +91,11 @@ section{padding-block:40px}
 <p>Marché de Noël, Wawel, Kazimierz, mine de sel et une journée à Auschwitz-Birkenau.</p></div>
 </div>
 <div class="facts">
-<div class="fact"><small>Aller · jeu. 17</small><b>07:05 → 09:20</b><span>EJU4667, CDG T2D</span></div>
-<div class="fact"><small>Hôtel</small><b>Salve Station</b><span>Skłodowskiej-Curie 6 · 15h-11h</span></div>
-<div class="fact"><small>Ven. 18</small><b>Auschwitz 10:30</b><span>VIP Poland · 1452902965</span></div>
+<div class="fact"><small>Aller · jeu. 17</small><b>07:05 → 09:20</b><span>Paris CDG → Kraków</span></div>
+<div class="fact"><small>Hôtel</small><b>Près de la gare</b><span>Check-in 15h · check-out 11h</span></div>
+<div class="fact"><small>Ven. 18</small><b>Auschwitz 10:30</b><span>VIP Poland, visite avec transport</span></div>
 <div class="fact"><small>Sam. 19</small><b>Wieliczka 15:15</b><span>Trajet touristique</span></div>
-<div class="fact"><small>Retour · dim. 20</small><b>20:30 → 22:55</b><span>EJU4670 vers CDG</span></div>
+<div class="fact"><small>Retour · dim. 20</small><b>20:30 → 22:55</b><span>Kraków → Paris CDG</span></div>
 </div>
 <div class="quick" id="quick"></div>
 </div>
@@ -143,6 +144,9 @@ section{padding-block:40px}
 .st .c{border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;background:var(--bg)}
 .st.key .c{border-color:transparent;background:var(--acc-soft)}
 .st.next .c{box-shadow:0 0 0 2px var(--acc)}
+.st .row{display:flex;gap:12px;align-items:flex-start}.st .tx{flex:1;min-width:0}
+.thumb{width:76px;height:76px;border-radius:12px;object-fit:cover;flex:none;background:var(--strong);color:transparent;font-size:0}
+@media(max-width:520px){.thumb{width:58px;height:58px;border-radius:10px}}
 .st h4{margin:0;font:700 16px/1.3 var(--head);display:flex;gap:8px;align-items:flex-start}
 .num{flex:none;width:22px;height:22px;border-radius:50%;color:#fff;font:700 12px/22px Inter,sans-serif;text-align:center;margin-top:1px}
 .st p{margin:5px 0 0;color:var(--body);font-size:15px}
@@ -196,6 +200,11 @@ section{padding-block:40px}
 <div class="acts"><a class="btn sm" href="https://koleo.pl/en/" target="_blank" rel="noopener">Koleo</a><a class="btn sm" href="https://jakdojade.pl/" target="_blank" rel="noopener">Jakdojade</a></div></div>
 <div class="tg" id="tg"></div>
 <p class="small">Horaires relevés sur Koleo le dimanche 13 décembre, juste après le passage aux horaires d'hiver : à revérifier la veille dans l'appli, surtout pour jeudi. Billets de train à l'automate en gare ou dans le train (espèces ou carte), auprès du contrôleur ou dans Koleo. Bagages gratuits.</p>
+<div class="tk" style="margin-top:14px"><b style="font-size:20px">Réserver dans Koleo</b><span style="display:block;margin-top:6px;line-height:1.6">Noms exacts des gares à taper :<br>
+• <strong>Kraków Lotnisko</strong> pour l'aéroport (tapez « Lotnisko », « aéroport » en polonais)<br>
+• <strong>Kraków Główny</strong> pour la gare centrale<br>
+• <strong>Wieliczka Rynek-Kopalnia</strong> pour la mine (pas Wieliczka Park ni Wieliczka Bogucice)<br>
+Réduction : « Normal ticket », ou « KM-35 » si vous avez moins de 26 ans (pièce d'identité à montrer). Ne prenez pas « Polish student ID » : la carte étudiante française n'y donne pas droit.</span></div>
 <h3 style="font-size:20px;margin-top:26px">Trams et bus (MPK)</h3>
 <div class="tickets">
 <div class="tk"><b>6 PLN</b><span>30 min ou trajet simple · Vieille Ville ↔ Kazimierz</span></div>
@@ -233,6 +242,9 @@ section{padding-block:40px}
 .ph li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
 .ph li:last-child{border:0}
 .ph b{font-weight:700}
+.phg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:4px 24px}
+.phg li{display:block}.phg li span{display:block;text-align:left;font-size:14px}
+.pht{display:block;font-weight:700;font-size:13px;color:var(--acc);margin-top:6px}
 .ph span{color:var(--muted);text-align:right}
 .plus{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:14px}
 .plus div{background:var(--acc-soft);border-radius:var(--r);padding:16px}
@@ -240,23 +252,18 @@ section{padding-block:40px}
 .plus p{margin:0;font-size:14px;color:var(--body)}
 </style>
 <section id="infos"><div class="wrap">
-<div class="sec-h"><div><h2>Infos utiles</h2><p>Convertisseur, quelques mots de polonais, urgences et petits plaisirs de saison.</p></div></div>
+<div class="sec-h"><div><h2>Infos utiles</h2><p>Convertisseur hors ligne, distributeurs, expressions polonaises, urgences et petits plaisirs de saison.</p></div></div>
 <div class="ig">
 <div class="box"><h3>Złoty ↔ euro</h3>
 <div class="conv"><label for="pln">Złotys<input id="pln" type="number" inputmode="decimal" value="100"></label><span>=</span><label for="eur">Euros<input id="eur" type="number" inputmode="decimal"></label></div>
-<p class="small" id="rateNote">Taux en cours de chargement…</p></div>
-<div class="box"><h3>Quelques mots</h3><ul class="ph">
-<li><b>Dzień dobry</b><span>Bonjour · « djègne dobré »</span></li>
-<li><b>Dziękuję</b><span>Merci · « djinkouyé »</span></li>
-<li><b>Proszę</b><span>S'il vous plaît · « prochè »</span></li>
-<li><b>Przepraszam</b><span>Pardon · « pchè-prachame »</span></li>
-<li><b>Poproszę grzaniec</b><span>Un vin chaud, svp</span></li>
-<li><b>Rachunek, proszę</b><span>L'addition, svp</span></li>
-<li><b>Na zdrowie !</b><span>Santé ! · « na zdrovié »</span></li>
-</ul></div>
+<p class="small">Taux fixé : 1 € = 4,4683 zł (taux BCE du 16 décembre 2026). Fonctionne sans connexion.</p>
+<ul class="ph" id="convTable" style="margin-top:8px"></ul></div>
+<div class="box"><h3>Retirer de l'argent</h3><ul class="ph" id="atmList"></ul>
+<p class="small">Évitez les distributeurs Euronet (jaune et bleu), très présents dans la Vieille Ville : frais élevés et conversion défavorable. Préférez les banques (PKO BP, Pekao, Santander, ING). À l'écran, choisissez toujours de payer en złotys (PLN) et refusez la conversion en euros. La carte bancaire passe presque partout, y compris en sans contact.</p></div>
 <div class="box"><h3>En cas de souci</h3><div class="acts" style="margin-top:0">
 <a class="btn pri" href="tel:112">Urgences 112</a><a class="btn" href="tel:+48535820820">VIP Poland</a></div>
 <p class="small">112 : numéro d'urgence européen, valable en Pologne. VIP Poland : +48 535 820 820 (organisateur d'Auschwitz). Pensez à la carte européenne d'assurance maladie.</p></div>
+<div class="box" style="grid-column:1/-1"><h3>Expressions utiles</h3><div class="phg"><div><small class="pht">Politesse</small><ul class="ph"><li><b>Dzień dobry</b><span>Bonjour · « djègne dobré »</span></li><li><b>Dobry wieczór</b><span>Bonsoir · « dobré viètchour »</span></li><li><b>Cześć</b><span>Salut · « tchèchtch »</span></li><li><b>Dziękuję</b><span>Merci · « djinkouyé »</span></li><li><b>Proszę</b><span>S'il vous plaît / tenez · « prochè »</span></li><li><b>Przepraszam</b><span>Pardon, excusez-moi · « pchè-prachame »</span></li><li><b>Do widzenia</b><span>Au revoir · « do vidzègna »</span></li><li><b>Tak / Nie</b><span>Oui / Non · « tak / gnè »</span></li></ul></div><div><small class="pht">Au resto, au bar, au marché</small><ul class="ph"><li><b>Poproszę grzaniec</b><span>Un vin chaud, svp · « poprochè gjagnets »</span></li><li><b>Dwa piwa, proszę</b><span>Deux bières, svp · « dva piva, prochè »</span></li><li><b>Ile kosztuje?</b><span>Combien ça coûte ? · « ilè kochtouyè »</span></li><li><b>Czy mogę zapłacić kartą?</b><span>Je peux payer par carte ? · « tchi moguè zapouatsitch kartõ »</span></li><li><b>Rachunek, proszę</b><span>L'addition, svp · « rahounèk, prochè »</span></li><li><b>Smacznego!</b><span>Bon appétit ! · « smatchnègo »</span></li><li><b>Na zdrowie!</b><span>Santé ! · « na zdrovié »</span></li></ul></div><div><small class="pht">Pratique</small><ul class="ph"><li><b>Mówi pan / pani po angielsku?</b><span>Vous parlez anglais ? (à un homme / une femme)</span></li><li><b>Nie rozumiem</b><span>Je ne comprends pas · « gnè rozoumièm »</span></li><li><b>Gdzie jest toaleta?</b><span>Où sont les toilettes ? · « gdjè yest toaléta »</span></li><li><b>Gdzie jest dworzec?</b><span>Où est la gare ? · « gdjè yest dvojèts »</span></li><li><b>Dwa bilety do Wieliczki</b><span>Deux billets pour Wieliczka</span></li><li><b>Pomocy!</b><span>À l'aide ! · « pomotsé »</span></li></ul></div></div><p class="small">Prononciations approximatives, à la française. « Proszę » sert à tout : s'il vous plaît, tenez, je vous en prie.</p></div>
 </div>
 <div class="plus">
 <div><b>Vin chaud et oscypek grillé</b><p>Le fromage fumé des Tatras, servi chaud avec de la confiture d'airelles, sur les stands du marché.</p></div>
@@ -292,7 +299,7 @@ footer li{margin:3px 0}
 <li><a href="https://koleo.pl/en/dworzec-pkp/krakow-glowny/odjazdy" target="_blank" rel="noopener">Koleo</a> (horaires relevés le 13 décembre 2026), <a href="https://krakowairport.pl/en/train-en" target="_blank" rel="noopener">aéroport de Cracovie</a>, <a href="https://mpk.krakow.pl/en/kmk-tickets" target="_blank" rel="noopener">MPK Kraków</a></li>
 <li><a href="https://mariacki.com/en/tours-of-the-basilica-2/" target="_blank" rel="noopener">Basilique Notre-Dame</a>, <a href="https://www.katedra-wawelska.pl/en/?p=30" target="_blank" rel="noopener">cathédrale du Wawel</a>, <a href="https://wawel.krakow.pl/en/what-to-see" target="_blank" rel="noopener">château du Wawel</a>, <a href="https://www.muzeumkrakowa.pl/en/branches/rynek-underground" target="_blank" rel="noopener">Rynek souterrain</a></li>
 <li><a href="https://www.inyourpocket.com/krakow/market-square-christmas-fair_3364e" target="_blank" rel="noopener">Marché de Noël</a>, <a href="https://www.inyourpocket.com/krakow/christmas-market-on-maly-rynek_31129e" target="_blank" rel="noopener">Mały Rynek</a>, <a href="https://loudavymkrokem.cz/en/christmas-krakow-poland/" target="_blank" rel="noopener">szopki 2026-2027</a></li>
-<li>Météo : Open-Meteo. Taux de change : Frankfurter (BCE). Carte © contributeurs OpenStreetMap.</li>
+<li>Météo : Open-Meteo. Taux de change : BCE via Frankfurter, figé au 16/12/2026. Carte © contributeurs OpenStreetMap.</li>
 </ul>
 <p style="margin-top:12px">Photos Wikimedia Commons sous licences libres, auteur et licence sur la page de chaque fichier : <span id="photoCredits"></span>.</p>
 </div></footer>
@@ -322,7 +329,15 @@ kinga:['Wieliczka.Kopalnia Soli Kaplica św.Kingi.jpg','La chapelle Sainte-Kinga
 szeroka:['Szeroka street, view from S, Kazimierz, Kraków, Poland.jpg','La rue Szeroka à Kazimierz','Zygmunt Put'],
 nowy:['Nowy (New) Square Krakow Kazimierz.JPG','La rotonde de la place Nowy','Zygmunt Put'],
 zakrzowek:['ZAKRZÓWEK Kraków 0062.jpg','Le lac de Zakrzówek','Marcin Zieliński'],
-szopka:['Szopka krakowska 5.JPG','Une szopka exposée au palais Krzysztofory','Dariusz Biegacz']
+szopka:['Szopka krakowska 5.JPG','Une szopka exposée au palais Krzysztofory','Dariusz Biegacz'],
+katedra:['Kraków - Wawel Cathedral 01.jpg','La cathédrale du Wawel','Lestat (Jan Mehlich)'],
+jama:['Jama Michalika in Kraków interior.jpg','La salle de Jama Michalika',''],
+smok:['Kraków Wawel - Smok Wawelski.JPG','Le dragon du Wawel','Barbara Maliszewska'],
+stara:['Krakow - Kazimierz IMG 7531 Stara Synagoga ul Szeroka 24.jpg','La Vieille Synagogue','Bjoertvedt'],
+glowny:['Hala dworca Kraków Główny.jpg','Le hall de Kraków Główny','Igor123121'],
+lotnisko:['Kraków Lotnisko peron.JPG','La gare de l\'aéroport','Altoshipper'],
+jordan:['Kraków - park jordana,,.jpg','Le parc Jordan, en été','Magdalia25'],
+bozego:['Corpus Christi Basilica, Kraków.jpg','L\'église de la Fête-Dieu','Jorge Láscar']
 };
 const src=(f,w)=>C+'Special:FilePath/'+encodeURIComponent(f)+'?width='+w;
 const page=f=>C+'File:'+encodeURIComponent(f.replace(/ /g,'_'));
@@ -331,7 +346,7 @@ const P={
 lotnisko:['Gare de l\'aéroport (Kraków Lotnisko)',50.0772,19.7882,'Kraków Lotnisko train station','transit'],
 glowny:['Gare Kraków Główny',50.0675,19.9474,'Kraków Główny','walking'],
 kiss:['Kiss & Store (consigne)',50.0646,19.9467,'Radziwiłłowska 26A, Kraków','walking'],
-hotel:['Salve Station (hôtel)',50.0630,19.9460,'Marii Skłodowskiej-Curie 6, Kraków','walking'],
+hotel:['Hôtel',50.0630,19.9460,'50.0630,19.9460','walking'],
 florian:['Porte Saint-Florian',50.0652,19.9416,'Brama Floriańska, Kraków','walking'],
 jama:['Jama Michalika',50.0646,19.9407,'Jama Michalika, Floriańska 45, Kraków','walking'],
 mariacki:['Basilique Notre-Dame',50.0616,19.9394,'Bazylika Mariacka, Plac Mariacki 5, Kraków','walking'],
@@ -360,8 +375,11 @@ alchemia:['Alchemia',50.0518,19.9451,'Alchemia, Estery 5, Kraków','walking'],
 zakrzowek:['Parc de Zakrzówek',50.0385,19.9120,'Park Zakrzówek, Kraków','transit'],
 kociol:['Dziórawy Kocioł (café Harry Potter)',50.0565,19.9376,'Dziórawy Kocioł, Grodzka 50, Kraków','walking'],
 krzysztofory:['Exposition des szopki (palais Krzysztofory)',50.0624,19.9364,'Pałac Krzysztofory, Rynek Główny 35, Kraków','walking'],
-kobalt:['Kobalt (céramique)',50.0553,19.9374,'Kobalt, Grodzka 62, Kraków','walking']
+kobalt:['Kobalt (céramique)',50.0553,19.9374,'Kobalt, Grodzka 62, Kraków','walking'],
+ice:['Ice Park, patinoire du parc Jordan',50.0627,19.9180,'Ice Park, Park Jordana, Kraków','transit']
 };
+const PH={lotnisko:'lotnisko',glowny:'glowny',florian:'florian',jama:'jama',mariacki:'mariacki',katedra:'katedra',zamek:'wawel',smok:'smok',rynek:'jarmark',maly:'jarmark',auschwitz:'birkenau',stara:'stara',galicia:'szeroka',nowy:'nowy',scandale:'nowy',bozego:'bozego',danilowicz:'kinga',zakrzowek:'zakrzowek',krzysztofory:'szopka',ice:'jordan'};
+const ATM=[['PKO BP','Rynek Główny 21, sur la place du marché',50.0610,19.9385,'PKO Bank Polski, Rynek Główny 21, Kraków'],['PKO BP','Lubicz 17a, à 5 min de la gare',50.0650,19.9520,'PKO Bank Polski, Lubicz 17a, Kraków'],['DAB de banques','Gare Kraków Główny et Galeria Krakowska',50.0675,19.9460,'Galeria Krakowska, Kraków'],['BSR, banque coopérative','Kupa 2, Kazimierz, DAB 24 h/24',50.0526,19.9467,'Kupa 2, Kraków']];
 const dir=id=>{const [,, ,q,m]=P[id];return 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(q)+'&travelmode='+m;};
 const A=(t,u)=>`<a class="btn sm" href="${u}" target="_blank" rel="noopener">${t}</a>`;
 
@@ -380,9 +398,12 @@ jeudi:[
 ['13:45','Cathédrale du Wawel','Lun.-sam. 9h-16h en hiver. Tombeaux royaux, chapelle Sigismond, cloche Sigismond de 2,60 m. Caisse face à la cathédrale.',A('Horaires','https://www.katedra-wawelska.pl/en/?p=30'),1,'katedra'],
 ['14:50','Château : salles d\'État et tentes ottomanes','Dernière entrée à 15:10 d\'octobre à décembre. Billet horodaté à réserver en ligne.',A('Billets Wawel','https://wawel.krakow.pl/en/what-to-see'),0,'zamek'],
 ['15:45','Coucher de soleil sur la Vistule, puis le dragon','Depuis les remparts, puis la statue du dragon au pied de la colline, qui crache du feu à intervalles réguliers (fonctionnement à vérifier en hiver).','',0,'smok'],
-['17:45','Sacs récupérés, check-in au Salve Station','L\'hôtel est à 200 m de Kiss & Store.','',0,'hotel'],
-['18:30','Marché de Noël du Rynek, de nuit','Une centaine de chalets autour de la halle aux draps. Les échoppes d\'objets ferment avant les stands de nourriture : on y passe avant le dîner.',A('Infos marché','https://www.inyourpocket.com/krakow/market-square-christmas-fair_3364e'),1,'rynek'],
-['20:00','Dîner au Hard Rock Cafe','Pl. Mariacki 9, juste à côté de la basilique. Ouvert jusqu\'à minuit en semaine. Réserver sur OpenTable.',A('Réserver','https://cafe.hardrock.com/krakow/'),0,'hardrock']
+['16:15','Tram vers le parc Jordan','Environ 15 min ; le bouton « Y aller » de la patinoire donne le tram exact. Ticket 30 min à 6 PLN. À pied, compter 30 min par les Planty.','',0,''],
+['16:30','Patinoire Ice Park, parc Jordan','La plus grande patinoire en plein air de Pologne : une grande piste et une allée de glace de 360 m qui serpente entre les arbres, éclairée à la nuit tombée. Location de patins sur place, ouvert jusqu\'à 21h en semaine. Tout près, la statue de Wojtek, l\'ours soldat.','',1,'ice'],
+['18:00','Tram retour vers la Vieille Ville','Environ 20 min jusqu\'à l\'hôtel.','',0,''],
+['18:30','Sacs récupérés, check-in à l\'hôtel','Pas de réception : les infos d\'accès arrivent par mail en début d\'après-midi.','',0,'hotel'],
+['19:15','Marché de Noël du Rynek, de nuit','Une centaine de chalets autour de la halle aux draps. Les échoppes d\'objets ferment avant les stands de nourriture : on y passe avant le dîner.',A('Infos marché','https://www.inyourpocket.com/krakow/market-square-christmas-fair_3364e'),1,'rynek'],
+['20:30','Dîner au Hard Rock Cafe','Pl. Mariacki 9, juste à côté de la basilique. Ouvert jusqu\'à minuit en semaine. Réserver pour 20h30 sur OpenTable.',A('Réserver','https://cafe.hardrock.com/krakow/'),0,'hardrock']
 ],
 vendredi:[
 ['08:45','Petit-déjeuner tranquille','Charlotte, pl. Szczepański 2 (10 min à pied), ou un café près de l\'hôtel. Prévoir de l\'eau et un en-cas pour la journée.','',0,'charlotte'],
@@ -420,16 +441,17 @@ dimanche:[
 ['15:15','Dernier tour du marché et souvenirs','Céramique de Bolesławiec chez Kobalt (Grodzka 62), artisanat chez Cepelix, oscypek et vin chaud sur le Rynek, qui s\'illumine vers 15h45.',A('Kobalt','https://kobalt.com.pl'),0,'kobalt'],
 ['17:10','Sacs récupérés, 5 min à pied jusqu\'à la gare','','',0,'glowny'],
 ['17:36','Train SKA1 vers l\'aéroport (arrivée ~17:53)','Plan B : 18:06, arrivée ~18:23. Billet 20 PLN. Avec des bagages cabine, 2h30 avant le vol suffisent.','',1,'lotnisko'],
-['20:30','Vol EJU4670 vers Paris CDG','Arrivée 22:55.','',1,'']
+['20:30','Vol vers Paris CDG','Arrivée 22:55.','',1,'']
 ]};
 const color={jeudi:'var(--d1)',vendredi:'var(--d2)',samedi:'var(--d3)',dimanche:'var(--d4)'};
 
 
+const M=q=>'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(q)+'&travelmode=walking';
 const pin='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
 const nav='<svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M3 11l18-8-8 18-2-8z"/></svg>';
-const M=q=>'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(q)+'&travelmode=walking';
+
 const meta={
-jeudi:{d:new Date(2026,11,17),lab:'Jeu. 17',title:'La Vieille Ville et le Wawel',lead:'Atterrissage à 9h20, sacs déposés vers 10h15, puis tout à pied : le retable s\'ouvre à 11h50, le Wawel passe tant qu\'il fait jour, et la soirée se finit au marché de Noël puis au Hard Rock.',pics:['wawel','florian','mariacki','mariackiIn','jarmark'],note:''},
+jeudi:{d:new Date(2026,11,17),lab:'Jeu. 17',title:'La Vieille Ville et le Wawel',lead:'Atterrissage à 9h20, sacs déposés vers 10h15, puis tout à pied : le retable s\'ouvre à 11h50, le Wawel passe tant qu\'il fait jour, la patinoire du parc Jordan à la nuit tombée, puis le marché de Noël et le Hard Rock.',pics:['wawel','florian','mariacki','mariackiIn','jordan','jarmark'],note:''},
 vendredi:{d:new Date(2026,11,18),lab:'Ven. 18',title:'Auschwitz-Birkenau',lead:'Départ à 10h30 avec VIP Poland, retour estimé entre 17h30 et 18h. La soirée reste volontairement calme, près de l\'hôtel : la visite est éprouvante.',pics:['birkenau'],note:'Si le retour se fait plus tôt que prévu, l\'exposition des szopki (voir dimanche) peut se glisser ici : elle ferme à 18h.'},
 samedi:{d:new Date(2026,11,19),lab:'Sam. 19',title:'Zakrzówek, Kazimierz et la mine de sel',lead:'Le lac de Zakrzówek tôt le matin, brunch et balade à Kazimierz, train de 14:08 pour Wieliczka et visite à 15:15, retour vers 19h, puis les bars de Kazimierz : le meilleur soir de la semaine pour y sortir.',pics:['kinga','zakrzowek','szeroka','nowy'],note:'La photo de Zakrzówek date de l\'été : en décembre, la baignade est fermée. Les musées juif de Galicie et ethnographique sautent ce matin-là, faute de temps.'},
 dimanche:{d:new Date(2026,11,20),lab:'Dim. 20',title:'Rynek souterrain, Harry Potter et derniers chalets',lead:'Une journée qui ne quitte pas la vieille ville, à cinq minutes de la gare : Rynek souterrain le matin, café Harry Potter et szopki l\'après-midi, un dernier vin chaud avant le train de 17:36.',pics:['szopka','jarmark'],note:'Le retable de Notre-Dame reste ouvert le dimanche à partir de 14h10, si vous voulez le revoir en passant sur le Rynek.'}
@@ -461,7 +483,8 @@ let num='',acts='';
 if(pl){n++;num=n;stops.push({d:k,n,pl,t,h});
 acts=`<a class="btn pri sm" href="${dir(pl)}" target="_blank" rel="noopener">${nav}Y aller</a><button class="btn sm" type="button" data-show="${k}-${n}">${pin}Carte</button>`;}
 all.push({k,t,h,pl});
-return `<li class="st${key?' key':''}" data-t="${t}"><div class="t">${t}</div><div class="dot"></div><div class="c"><h4>${num?`<span class="num" style="background:${color[k]}">${num}</span>`:''}<span>${h}</span></h4>${p?`<p>${p}</p>`:''}${(acts||c)?`<div class="acts">${acts}${c||''}</div>`:''}</div></li>`;}).join('');
+const ph=pl&&PH[pl]?photos[PH[pl]]:null;
+return `<li class="st${key?' key':''}" data-t="${t}"><div class="t">${t}</div><div class="dot"></div><div class="c"><div class="row"><div class="tx"><h4>${num?`<span class="num" style="background:${color[k]}">${num}</span>`:''}<span>${h}</span></h4>${p?`<p>${p}</p>`:''}</div>${ph?`<img class="thumb" loading="lazy" src="${src(ph[0],240)}" alt="${ph[1]}">`:''}</div>${(acts||c)?`<div class="acts">${acts}${c||''}</div>`:''}</div></li>`;}).join('');
 const multi=m.pics.length>1;
 return `<div role="tabpanel" id="p-${k}" aria-labelledby="tab-${k}" hidden>
 <div class="dayhead"><div><h3>${m.title}</h3><p>${m.lead}</p></div>
@@ -491,24 +514,27 @@ if(pl)g.href=dir(pl);else g.hidden=true;
 /* ---------- carte ---------- */
 const far=new Set(['lotnisko','auschwitz','danilowicz','zakrzowek']);
 const fl=document.getElementById('filters');
-fl.innerHTML=`<button class="chip" data-f="all" aria-pressed="false">Vieille ville</button>`+keys.map(k=>`<button class="chip" data-f="${k}" aria-pressed="false"><i style="background:${color[k]}"></i>${meta[k].lab}</button>`).join('')+`<button class="chip" data-f="me" aria-pressed="false">${pin}Où suis-je ?</button>`;
-let map=null,markers={},me=null;
+fl.innerHTML=`<button class="chip" data-f="all" aria-pressed="false">Vieille ville</button>`+keys.map(k=>`<button class="chip" data-f="${k}" aria-pressed="false"><i style="background:${color[k]}"></i>${meta[k].lab}</button>`).join('')+`<button class="chip" data-f="atm" aria-pressed="false"><i style="background:#1a7f37"></i>Distributeurs</button><button class="chip" data-f="me" aria-pressed="false">${pin}Où suis-je ?</button>`;
+let map=null,markers={},me=null;const atmM=[];
 const hp=P.hotel;
 const show=f=>{
 for(const b of fl.querySelectorAll('.chip'))b.setAttribute('aria-pressed',b.dataset.f===f);
 if(!map)return;
 const pts=[[hp[1],hp[2]]];
 for(const k in markers){const {m,s}=markers[k];const on=f==='all'?!far.has(s.pl):s.d===f;if(on){m.addTo(map);pts.push(m.getLatLng())}else m.remove();}
+for(const m of atmM){if(f==='atm'){m.addTo(map);pts.push(m.getLatLng())}else m.remove();}
 map.fitBounds(L.latLngBounds(pts),{padding:[36,36],maxZoom:16});
 };
 if(window.L){
 map=L.map('map',{scrollWheelZoom:false,tap:true}).setView([50.058,19.940],14);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
-L.marker([hp[1],hp[2]],{icon:L.divIcon({className:'',html:'<div class="pin" style="background:#222">H</div>',iconSize:[30,30],iconAnchor:[15,15]})}).addTo(map).bindPopup(`<b>${hp[0]}</b><br>ul. Skłodowskiej-Curie 6<br><a class="btn pri sm" href="${dir('hotel')}" target="_blank" rel="noopener">Y aller</a>`);
+L.marker([hp[1],hp[2]],{icon:L.divIcon({className:'',html:'<div class="pin" style="background:#222">H</div>',iconSize:[30,30],iconAnchor:[15,15]})}).addTo(map).bindPopup(`<b>${hp[0]}</b><br><a class="btn pri sm" href="${dir('hotel')}" target="_blank" rel="noopener">Y aller</a>`);
 for(const s of stops){const p=P[s.pl];
 const m=L.marker([p[1],p[2]],{title:s.h,icon:L.divIcon({className:'',html:`<div class="pin" style="background:${color[s.d]}">${s.n}</div>`,iconSize:[30,30],iconAnchor:[15,15]})});
-m.bindPopup(`<b>${s.n}. ${s.h}</b><br>${meta[s.d].lab} · ${s.t}<br><span style="color:#6a6a6a">${p[0]}</span><br><a class="btn pri sm" href="${dir(s.pl)}" target="_blank" rel="noopener">Y aller</a>`);
+const pp=PH[s.pl]?photos[PH[s.pl]]:null;
+m.bindPopup(`${pp?`<img src="${src(pp[0],400)}" alt="" style="width:100%;height:110px;object-fit:cover;border-radius:10px;margin-bottom:6px;display:block">`:''}<b>${s.n}. ${s.h}</b><br>${meta[s.d].lab} · ${s.t}<br><span style="color:#6a6a6a">${p[0]}</span><br><a class="btn pri sm" href="${dir(s.pl)}" target="_blank" rel="noopener">Y aller</a>`);
 markers[s.d+'-'+s.n]={m,s};}
+for(const [n,a2,la,lo,q] of ATM){atmM.push(L.marker([la,lo],{title:n,icon:L.divIcon({className:'',html:'<div class="pin" style="background:#1a7f37">€</div>',iconSize:[30,30],iconAnchor:[15,15]})}).bindPopup(`<b>${n}</b><br>${a2}<br><a class="btn pri sm" href="${M(q)}" target="_blank" rel="noopener">Y aller</a>`));}
 map.on('locationfound',e=>{if(me)me.remove();me=L.marker(e.latlng,{icon:L.divIcon({className:'',html:'<div class="pin me"></div>',iconSize:[18,18],iconAnchor:[9,9]})}).addTo(map).bindPopup('Vous êtes ici').openPopup();});
 map.on('locationerror',()=>{document.querySelector('#carte .small').textContent='Position indisponible : autorisez la localisation pour ce site dans le navigateur.';});
 }else{document.getElementById('map').innerHTML='<p style="padding:20px">La carte n\'a pas pu se charger. Les boutons « Y aller » fonctionnent toujours.</p>';}
@@ -552,7 +578,7 @@ const places=[
 ['Souvenirs','Kobalt','Céramique de Bolesławiec peinte à la main, qui passe au lave-vaisselle. Grodzka 62, 10h-18h.','Kobalt, Grodzka 62, Kraków','https://kobalt.com.pl']];
 document.getElementById('ag').innerHTML=places.map(([k,n,p,q,u])=>`<div class="ac"><div class="k">${k}</div><h3>${n}</h3><p>${p}</p><div class="chips"><a class="go" href="${M(q)}" target="_blank" rel="noopener">Y aller</a>${u?A('Site',u):''}</div></div>`).join('');
 
-const todo=['Faire l\'enregistrement en ligne du Salve Station (obligatoire, pas de réception)','Réserver Kiss & Store pour jeudi (10h15 → 18h) et dimanche (10h → 17h10)','Acheter les billets du Wawel pour les salles d\'État, jeudi vers 14h50','Réserver le Hard Rock jeudi 20h, U Babci Maliny vendredi 19h30, un restaurant à Kazimierz samedi 19h30','Demander à VIP Poland le point de rendez-vous attribué pour vendredi','Installer Jakdojade, Koleo et Bolt','Mettre les deux pièces d\'identité dans le sac de vendredi','Prévoir chaussures confortables et une couche chaude pour la mine samedi'];
+const todo=['Faire l\'enregistrement en ligne de l\'hôtel (obligatoire, pas de réception)','Réserver Kiss & Store pour jeudi (10h15 → 18h) et dimanche (10h → 17h10)','Acheter les billets du Wawel pour les salles d\'État, jeudi vers 14h50','Réserver le Hard Rock jeudi 20h30, U Babci Maliny vendredi 19h30, un restaurant à Kazimierz samedi 19h30','Demander à VIP Poland le point de rendez-vous attribué pour vendredi','Installer Jakdojade, Koleo et Bolt','Mettre les deux pièces d\'identité dans le sac de vendredi','Prévoir chaussures confortables et une couche chaude pour la mine samedi'];
 
 const cats=['Tout',...new Set(places.map(p=>p[0]))];
 const af=document.getElementById('afilters'),ag=document.getElementById('ag');
@@ -569,17 +595,16 @@ const prog=()=>{const n=Object.values(saved).filter(Boolean).length;document.get
 cl.addEventListener('change',e=>{saved[e.target.id]=e.target.checked;try{localStorage.setItem('krk-check',JSON.stringify(saved))}catch(err){}prog();});
 prog();
 
-/* ---------- convertisseur ---------- */
-let rate=null;
-const pln=document.getElementById('pln'),eur=document.getElementById('eur'),rn=document.getElementById('rateNote');
-const fmt=v=>Number.isFinite(v)?String(Math.round(v*100)/100):'';
-const fromP=()=>{if(rate)eur.value=fmt(parseFloat(pln.value)/rate);};
-const fromE=()=>{if(rate)pln.value=fmt(parseFloat(eur.value)*rate);};
-pln.addEventListener('input',fromP);eur.addEventListener('input',fromE);
-fetch('https://api.frankfurter.app/latest?from=EUR&to=PLN').then(r=>r.json()).then(j=>{rate=j.rates.PLN;rn.textContent='1 € = '+rate.toFixed(3)+' zł, taux BCE du '+j.date.split('-').reverse().join('/')+'.';try{localStorage.setItem('krk-rate',JSON.stringify([rate,j.date]))}catch(e){}fromP();})
-.catch(()=>{let c=null;try{c=JSON.parse(localStorage.getItem('krk-rate'))}catch(e){}
-if(c){rate=c[0];rn.textContent='Hors ligne : dernier taux connu, 1 € = '+rate.toFixed(3)+' zł ('+c[1].split('-').reverse().join('/')+').';fromP();}
-else rn.textContent='Taux indisponible hors ligne : ouvrez la page une fois avec du réseau.';});
+/* ---------- convertisseur (taux fixe, hors ligne) ---------- */
+const rate=4.4683;
+const pln=document.getElementById('pln'),eur=document.getElementById('eur');
+const fmt=v=>Number.isFinite(v)?String(Math.round(v*100)/100).replace('.',','):'';
+const num=v=>parseFloat(String(v).replace(',','.'));
+const fromP=()=>{eur.value=fmt(num(pln.value)/rate).replace(',','.');};
+const fromE=()=>{pln.value=fmt(num(eur.value)*rate).replace(',','.');};
+pln.addEventListener('input',fromP);eur.addEventListener('input',fromE);fromP();
+document.getElementById('atmList').innerHTML=ATM.map(([n,a2,la,lo,q])=>`<li><b>${n}</b><span>${a2} · <a href="${M(q)}" target="_blank" rel="noopener">Y aller</a></span></li>`).join('');
+document.getElementById('convTable').innerHTML=[10,20,50,100,200,500].map(z=>`<li><b>${z} zł</b><span>${(z/rate).toFixed(2).replace('.',',')} €</span></li>`).join('');
 
 /* ---------- météo ---------- */
 const wmo=c=>c===0?['☀️','Ensoleillé']:c<=2?['🌤️','Éclaircies']:c===3?['☁️','Couvert']:c<=48?['🌫️','Brouillard']:c<=57?['🌦️','Bruine']:c<=67?['🌧️','Pluie']:c<=77?['❄️','Neige']:c<=82?['🌧️','Averses']:c<=86?['🌨️','Averses de neige']:['⛈️','Orage'];
