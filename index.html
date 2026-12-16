@@ -145,6 +145,27 @@ section{padding-block:40px}
 .st.key .c{border-color:transparent;background:var(--acc-soft)}
 .st.next .c{box-shadow:0 0 0 2px var(--acc)}
 .st .row{display:flex;gap:12px;align-items:flex-start}.st .tx{flex:1;min-width:0}
+.strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:12px 0 2px;-webkit-overflow-scrolling:touch}
+.strip::-webkit-scrollbar{display:none}
+.sh{flex:0 0 auto;width:150px;aspect-ratio:3/2;border:0;padding:0;border-radius:12px;overflow:hidden;background:var(--strong);cursor:zoom-in;scroll-snap-align:start;animation:fadein .35s ease}
+.sh img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s;color:transparent;font-size:0}
+.sh:hover img{transform:scale(1.05)}
+.strip:not(.many) .sh{width:min(100%,300px)}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@media(max-width:520px){.sh{width:136px}}
+.lb{position:fixed;inset:0;z-index:3000;background:#0d0d0d;display:flex;flex-direction:column}
+.lbtop{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;color:#fff;font:600 14px Inter,system-ui,sans-serif}
+.lbtop button{width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:18px;cursor:pointer}
+.lbtrack{flex:1;min-height:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.lbtrack::-webkit-scrollbar{display:none}
+.lbtrack figure{flex:0 0 100%;scroll-snap-align:center;margin:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0 0 20px}
+.lbtrack img{max-width:100%;max-height:calc(100dvh - 150px);object-fit:contain;display:block}
+.lbtrack figcaption{color:#cfcfcf;font-size:13px;line-height:1.45;padding:12px 18px 0;text-align:center;max-width:720px}
+.lbtrack figcaption a{color:#fff}
+.lbp{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:26px;line-height:1;cursor:pointer;left:16px}
+.lbp.nx{left:auto;right:16px}
+.lbp[disabled]{opacity:.25;cursor:default}
+@media(hover:none){.lbp{display:none}}
 .thumb{width:76px;height:76px;border-radius:12px;object-fit:cover;flex:none;background:var(--strong);color:transparent;font-size:0}
 @media(max-width:520px){.thumb{width:58px;height:58px;border-radius:10px}}
 .st h4{margin:0;font:700 16px/1.3 var(--head);display:flex;gap:8px;align-items:flex-start}
@@ -301,7 +322,7 @@ footer li{margin:3px 0}
 <li><a href="https://www.inyourpocket.com/krakow/market-square-christmas-fair_3364e" target="_blank" rel="noopener">Marché de Noël</a>, <a href="https://www.inyourpocket.com/krakow/christmas-market-on-maly-rynek_31129e" target="_blank" rel="noopener">Mały Rynek</a>, <a href="https://loudavymkrokem.cz/en/christmas-krakow-poland/" target="_blank" rel="noopener">szopki 2026-2027</a></li>
 <li>Météo : Open-Meteo. Taux de change : BCE via Frankfurter, figé au 16/12/2026. Carte © contributeurs OpenStreetMap.</li>
 </ul>
-<p style="margin-top:12px">Photos Wikimedia Commons sous licences libres, auteur et licence sur la page de chaque fichier : <span id="photoCredits"></span>.</p>
+<p style="margin-top:12px">Photos Wikimedia Commons sous licences libres, auteur et licence sur la page de chaque fichier : <span id="photoCredits"></span>. Les photos supplémentaires de chaque lieu sont chargées depuis les articles Wikipédia correspondants ; leur auteur et leur licence s'affichent sous chaque photo en grand.</p>
 </div></footer>
 
 <style>
@@ -314,6 +335,11 @@ footer li{margin:3px 0}
 <div class="nextbar" id="nextbar" hidden><div class="tx"><small id="nbWhen"></small><b id="nbWhat"></b></div><a class="btn pri sm" id="nbGo" target="_blank" rel="noopener">Y aller</a></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photos en grand">
+<div class="lbtop"><span id="lbn"></span><button type="button" id="lbx" aria-label="Fermer">✕</button></div>
+<div class="lbtrack" id="lbt"></div>
+<button type="button" class="lbp" data-lb="-1" aria-label="Photo précédente">‹</button><button type="button" class="lbp nx" data-lb="1" aria-label="Photo suivante">›</button>
+</div>
 <script>
 {
 const C='https://commons.wikimedia.org/wiki/';
@@ -459,7 +485,7 @@ dimanche:{d:new Date(2026,11,20),lab:'Dim. 20',title:'Rynek souterrain, Harry Po
 const keys=Object.keys(days);
 
 /* ---------- photos ---------- */
-const fig=(k,w)=>{const [f,cap,au]=photos[k];return `<figure><img loading="lazy" src="${src(f,w)}" alt="${cap}"><figcaption>${cap}${au?' · <a href="'+page(f)+'" target="_blank" rel="noopener">'+au+'</a>':''}</figcaption></figure>`;};
+const fig=(k,w,d,i)=>{const [f,cap,au]=photos[k];return `<figure><img loading="lazy" src="${src(f,w)}" alt="${cap}" data-dg="${d}" data-i="${i}" style="cursor:zoom-in"><figcaption>${cap}${au?' · <a href="'+page(f)+'" target="_blank" rel="noopener">'+au+'</a>':''}</figcaption></figure>`;};
 {const [f]=photos.hero;document.getElementById('heroImg').src=src(f,1600);
 const hc=document.getElementById('heroCredit');hc.href=page(f);hc.textContent='Photo Wikimedia Commons';}
 document.getElementById('photoCredits').innerHTML=Object.values(photos).map(([f,cap])=>`<a href="${page(f)}" target="_blank" rel="noopener">${cap}</a>`).join(', ');
@@ -484,13 +510,100 @@ if(pl){n++;num=n;stops.push({d:k,n,pl,t,h});
 acts=`<a class="btn pri sm" href="${dir(pl)}" target="_blank" rel="noopener">${nav}Y aller</a><button class="btn sm" type="button" data-show="${k}-${n}">${pin}Carte</button>`;}
 all.push({k,t,h,pl});
 const ph=pl&&PH[pl]?photos[PH[pl]]:null;
-return `<li class="st${key?' key':''}" data-t="${t}"><div class="t">${t}</div><div class="dot"></div><div class="c"><div class="row"><div class="tx"><h4>${num?`<span class="num" style="background:${color[k]}">${num}</span>`:''}<span>${h}</span></h4>${p?`<p>${p}</p>`:''}</div>${ph?`<img class="thumb" loading="lazy" src="${src(ph[0],240)}" alt="${ph[1]}">`:''}</div>${(acts||c)?`<div class="acts">${acts}${c||''}</div>`:''}</div></li>`;}).join('');
+return `<li class="st${key?' key':''}" data-t="${t}"><div class="t">${t}</div><div class="dot"></div><div class="c"><div class="row"><div class="tx"><h4>${num?`<span class="num" style="background:${color[k]}">${num}</span>`:''}<span>${h}</span></h4>${p?`<p>${p}</p>`:''}</div></div>${ph?`<div class="strip" data-pl="${pl}"><button type="button" class="sh" data-pl="${pl}" data-i="0" aria-label="Voir les photos : ${h.replace(/"/g,'')}"><img loading="lazy" src="${src(ph[0],500)}" alt="${ph[1]}"></button></div>`:''}${(acts||c)?`<div class="acts">${acts}${c||''}</div>`:''}</div></li>`;}).join('');
 const multi=m.pics.length>1;
 return `<div role="tabpanel" id="p-${k}" aria-labelledby="tab-${k}" hidden>
 <div class="dayhead"><div><h3>${m.title}</h3><p>${m.lead}</p></div>
-<div><div class="gal${multi?' multi':''}" id="g-${k}">${m.pics.map(p=>fig(p,1000)).join('')}</div>${multi?`<div class="galnav"><button type="button" aria-label="Photo précédente" data-g="${k}" data-dir="-1">‹</button><button type="button" aria-label="Photo suivante" data-g="${k}" data-dir="1">›</button></div>`:''}</div></div>
+<div><div class="gal${multi?' multi':''}" id="g-${k}">${m.pics.map((p,i)=>fig(p,1000,k,i)).join('')}</div>${multi?`<div class="galnav"><button type="button" aria-label="Photo précédente" data-g="${k}" data-dir="-1">‹</button><button type="button" aria-label="Photo suivante" data-g="${k}" data-dir="1">›</button></div>`:''}</div></div>
 <ol class="tl">${items}</ol>${m.note?`<p class="note">${m.note}</p>`:''}</div>`;}).join('');
 document.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const g=document.getElementById('g-'+b.dataset.g);g.scrollBy({left:g.clientWidth*.86*Number(b.dataset.dir),behavior:'smooth'});});
+
+
+/* ---------- galeries par lieu + visionneuse ---------- */
+const GQ={lotnisko:'Kraków Airport railway station',glowny:'Kraków Główny railway station',florian:"St. Florian's Gate",jama:'Jama Michalika',mariacki:"St. Mary's Basilica, Kraków",katedra:'Wawel Cathedral',zamek:'Wawel Castle',smok:'Wawel Dragon',rynek:'Main Square, Kraków',maly:'Main Square, Kraków',stara:'Old Synagogue (Kraków)',galicia:'Kazimierz',nowy:'Plac Nowy',scandale:'Plac Nowy',bozego:'Corpus Christi Basilica, Kraków',danilowicz:'Wieliczka Salt Mine',zakrzowek:'Zakrzówek',krzysztofory:'Kraków szopka',ice:'Henryk Jordan Park'};
+const WP='https://en.wikipedia.org/w/api.php?format=json&origin=*&';
+const txt=h=>{const d=document.createElement('div');d.innerHTML=h||'';return d.textContent.replace(/\s+/g,' ').trim();};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const BAD=/(map|mapa|plan\b|plan_|herb|coat.of|logo|flag|flaga|diagram|schemat|icon|ikona|locator|location|seal|stamp|banknot|coin|moneta|portrait|portret|painting|obraz|drawing|rysunek|engraving|lithograph|sketch|postcard|pocztówka|\b1[5-9]\d\d\b)/i;
+const curated=k=>{const [f,cap,au]=photos[k];return {s:src(f,500),b:src(f,1600),cap,cr:au||'Wikimedia Commons',pg:page(f),f};};
+const gres={},gwait={};
+async function wpImages(title){
+  const r=await fetch(WP+'action=query&redirects=1&generator=images&gimlimit=80&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=1600&iiextmetadatafilter=Artist|LicenseShortName|DateTimeOriginal|ImageDescription&titles='+encodeURIComponent(title));
+  const j=await r.json();return Object.values((j.query&&j.query.pages)||{});
+}
+function extras(pl){
+  const q=GQ[pl];if(!q)return Promise.resolve([]);
+  if(gres[q])return Promise.resolve(gres[q]);
+  const ck='krk-gal1-'+q;
+  try{const c=localStorage.getItem(ck);if(c)return Promise.resolve(gres[q]=JSON.parse(c));}catch(e){}
+  if(gwait[q])return gwait[q];
+  return gwait[q]=(async()=>{
+    let pages=await wpImages(q);
+    if(!pages.some(p=>p.imageinfo)){
+      const sj=await (await fetch(WP+'action=query&list=search&srlimit=1&srsearch='+encodeURIComponent(q))).json();
+      const t=sj.query&&sj.query.search&&sj.query.search[0]&&sj.query.search[0].title;
+      if(t)pages=await wpImages(t);
+    }
+    const mine=new Set(Object.values(photos).map(x=>x[0].replace(/_/g,' ')));
+    const out=[];
+    for(const p of pages){
+      const ii=p.imageinfo&&p.imageinfo[0];if(!ii||ii.mime!=='image/jpeg')continue;
+      const name=p.title.replace(/^[^:]+:/,'');
+      if(mine.has(name.replace(/_/g,' '))||BAD.test(name))continue;
+      if(ii.width<1000||ii.height<600)continue;
+      const ratio=ii.width/ii.height;if(ratio<.7||ratio>2.4)continue;
+      const md=ii.extmetadata||{};
+      const ym=txt(md.DateTimeOriginal&&md.DateTimeOriginal.value).match(/\b(1[5-9]\d\d|20\d\d)\b/);
+      if(ym&&+ym[1]<1985)continue;
+      const au=txt(md.Artist&&md.Artist.value).slice(0,70),lic=txt(md.LicenseShortName&&md.LicenseShortName.value);
+      let cap=txt(md.ImageDescription&&md.ImageDescription.value);if(!cap||cap.length>110)cap=name.replace(/\.[a-z]+$/i,'').replace(/_/g,' ');
+      out.push({s:src(name,500),b:ii.thumburl||ii.url,cap,cr:(au||'Wikimedia Commons')+(lic?' · '+lic:''),pg:ii.descriptionurl||page(name)});
+      if(out.length>=4)break;
+    }
+    gres[q]=out;try{localStorage.setItem(ck,JSON.stringify(out));}catch(e){}
+    return out;
+  })().catch(()=>{delete gwait[q];return [];});
+}
+const placeGal=pl=>[curated(PH[pl]),...((GQ[pl]&&gres[GQ[pl]])||[])];
+function fillStrip(el){
+  const pl=el.dataset.pl;
+  extras(pl).then(list=>{
+    if(el.dataset.done)return;el.dataset.done=1;
+    if(!list.length)return;
+    el.classList.add('many');
+    el.insertAdjacentHTML('beforeend',list.map((x,i)=>`<button type="button" class="sh" data-pl="${pl}" data-i="${i+1}" aria-label="Agrandir la photo"><img loading="lazy" src="${esc(x.s)}" alt="${esc(x.cap)}"></button>`).join(''));
+  });
+}
+const strips=document.querySelectorAll('.strip');
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);fillStrip(e.target);}}),{rootMargin:'400px 0px'});
+  strips.forEach(el=>io.observe(el));
+}else strips.forEach(fillStrip);
+
+const lb=document.getElementById('lb'),lbt=document.getElementById('lbt'),lbn=document.getElementById('lbn');
+let lbItems=[],lbPl=null;
+const slide=x=>`<figure><img src="${esc(x.b)}" alt="${esc(x.cap)}" loading="lazy"><figcaption>${esc(x.cap)}<br><a href="${esc(x.pg)}" target="_blank" rel="noopener">${esc(x.cr)}</a></figcaption></figure>`;
+const lbIdx=()=>Math.round(lbt.scrollLeft/Math.max(1,lbt.clientWidth));
+function lbUpd(){const i=lbIdx();lbn.textContent=lbItems.length>1?(i+1)+' / '+lbItems.length:'';lb.querySelector('[data-lb="-1"]').disabled=i<=0;lb.querySelector('[data-lb="1"]').disabled=i>=lbItems.length-1;}
+function openLB(items,i,pl){
+  lbItems=items;lbPl=pl||null;lbt.innerHTML=items.map(slide).join('');
+  lb.hidden=false;document.body.style.overflow='hidden';
+  requestAnimationFrame(()=>{lbt.scrollLeft=i*lbt.clientWidth;lbUpd();});
+  try{history.pushState({lb:1},'');}catch(e){}
+  document.getElementById('lbx').focus({preventScroll:true});
+  if(pl&&GQ[pl])extras(pl).then(list=>{if(lb.hidden||lbPl!==pl||lbItems.length>1||!list.length)return;lbItems=[...lbItems,...list];lbt.insertAdjacentHTML('beforeend',list.map(slide).join(''));lbUpd();});
+}
+function closeLB(fromPop){if(lb.hidden)return;lb.hidden=true;document.body.style.overflow='';lbt.innerHTML='';if(!fromPop&&history.state&&history.state.lb)history.back();}
+lbt.addEventListener('scroll',()=>requestAnimationFrame(lbUpd),{passive:true});
+document.getElementById('lbx').addEventListener('click',()=>closeLB());
+lb.addEventListener('click',e=>{const b=e.target.closest('[data-lb]');if(b){lbt.scrollTo({left:(lbIdx()+Number(b.dataset.lb))*lbt.clientWidth,behavior:'smooth'});return;}if(e.target.tagName==='FIGURE')closeLB();});
+window.addEventListener('popstate',()=>closeLB(true));
+document.addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')closeLB();if(e.key==='ArrowRight'||e.key==='ArrowLeft')lbt.scrollTo({left:(lbIdx()+(e.key==='ArrowRight'?1:-1))*lbt.clientWidth,behavior:'smooth'});});
+window.addEventListener('resize',()=>{if(!lb.hidden){const i=lbIdx();lbt.scrollLeft=i*lbt.clientWidth;}});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.sh');if(b){openLB(placeGal(b.dataset.pl),+b.dataset.i,b.dataset.pl);return;}
+  const g=e.target.closest('[data-dg]');if(g){openLB(meta[g.dataset.dg].pics.map(curated),+g.dataset.i);}
+});
 
 /* ---------- dates, aujourd'hui, prochaine étape ---------- */
 const now=new Date();
@@ -532,9 +645,10 @@ L.marker([hp[1],hp[2]],{icon:L.divIcon({className:'',html:'<div class="pin" styl
 for(const s of stops){const p=P[s.pl];
 const m=L.marker([p[1],p[2]],{title:s.h,icon:L.divIcon({className:'',html:`<div class="pin" style="background:${color[s.d]}">${s.n}</div>`,iconSize:[30,30],iconAnchor:[15,15]})});
 const pp=PH[s.pl]?photos[PH[s.pl]]:null;
-m.bindPopup(`${pp?`<img src="${src(pp[0],400)}" alt="" style="width:100%;height:110px;object-fit:cover;border-radius:10px;margin-bottom:6px;display:block">`:''}<b>${s.n}. ${s.h}</b><br>${meta[s.d].lab} · ${s.t}<br><span style="color:#6a6a6a">${p[0]}</span><br><a class="btn pri sm" href="${dir(s.pl)}" target="_blank" rel="noopener">Y aller</a>`);
+m.bindPopup(`${pp?`<img src="${src(pp[0],400)}" alt="" data-pop="${s.pl}" style="width:100%;height:110px;object-fit:cover;border-radius:10px;margin-bottom:6px;display:block;cursor:zoom-in">`:''}<b>${s.n}. ${s.h}</b><br>${meta[s.d].lab} · ${s.t}<br><span style="color:#6a6a6a">${p[0]}</span><br><a class="btn pri sm" href="${dir(s.pl)}" target="_blank" rel="noopener">Y aller</a>`);
 markers[s.d+'-'+s.n]={m,s};}
 for(const [n,a2,la,lo,q] of ATM){atmM.push(L.marker([la,lo],{title:n,icon:L.divIcon({className:'',html:'<div class="pin" style="background:#1a7f37">€</div>',iconSize:[30,30],iconAnchor:[15,15]})}).bindPopup(`<b>${n}</b><br>${a2}<br><a class="btn pri sm" href="${M(q)}" target="_blank" rel="noopener">Y aller</a>`));}
+map.on('popupopen',e=>{const im=e.popup.getElement().querySelector('[data-pop]');if(im)im.onclick=()=>openLB(placeGal(im.dataset.pop),0,im.dataset.pop);});
 map.on('locationfound',e=>{if(me)me.remove();me=L.marker(e.latlng,{icon:L.divIcon({className:'',html:'<div class="pin me"></div>',iconSize:[18,18],iconAnchor:[9,9]})}).addTo(map).bindPopup('Vous êtes ici').openPopup();});
 map.on('locationerror',()=>{document.querySelector('#carte .small').textContent='Position indisponible : autorisez la localisation pour ce site dans le navigateur.';});
 }else{document.getElementById('map').innerHTML='<p style="padding:20px">La carte n\'a pas pu se charger. Les boutons « Y aller » fonctionnent toujours.</p>';}
