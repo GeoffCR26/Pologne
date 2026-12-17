@@ -383,6 +383,7 @@ zamek:['Château du Wawel',50.0540,19.9362,'Zamek Królewski na Wawelu, Kraków'
 smok:['Dragon du Wawel',50.0531,19.9334,'Smok Wawelski, Kraków','walking'],
 podziemia:['Rynek souterrain',50.0617,19.9372,'Podziemia Rynku, Rynek Główny 1, Kraków','walking'],
 rynek:['Marché de Noël du Rynek',50.0617,19.9367,'Rynek Główny, Kraków','walking'],
+bukowski:['Galeria Bukowski (peluches)',50.0630,19.9393,'Galeria Bukowski, Floriańska 12, Kraków','walking'],
 hardrock:['Hard Rock Cafe',50.0614,19.9398,'Hard Rock Cafe, Plac Mariacki 9, Kraków','walking'],
 charlotte:['Charlotte',50.0640,19.9350,'Charlotte, Plac Szczepański 2, Kraków','walking'],
 pawia:['Rendez-vous VIP Poland (Pawia 18a)',50.0676,19.9456,'Pawia 18a, Kraków','walking'],
@@ -417,6 +418,7 @@ jeudi:[
 ['10:15','Sacs chez Kiss & Store','Radziwiłłowska 26A, à 5 min de la gare et 200 m de l\'hôtel.','',0,'kiss'],
 ['10:30','Barbacane, porte Saint-Florian, rue Floriańska','La seule porte conservée sur les huit de l\'enceinte médiévale ; la rue ouvre la Voie royale jusqu\'au Rynek.','',0,'florian'],
 ['10:45','Café chez Jama Michalika','Floriańska 45. Décor Belle Époque, ancien repaire de la bohème « Jeune Pologne ». Ouvert dès 9h.',A('Site','https://www.jamamichalika.pl'),0,'jama'],
+['11:10','Galeria Bukowski, rue Floriańska','Floriańska 12, sur le chemin de la basilique. La boutique des peluches Bukowski, marque suédoise fondée par une famille polonaise : ours, et surtout des dragons du Wawel bien plus jolis que ceux des chalets. Horaires de cette boutique non trouvés : celle de la rue Sienna (n° 1, juste à côté de la basilique) ouvre à 11h en semaine, jusqu\'à 19h. Si c\'est fermé, on y repasse dimanche.',A('Infos','https://www.inyourpocket.com/krakow/Galeria-Bukowski_20316v'),0,'bukowski'],
 ['11:30','Basilique Notre-Dame','Billets au point d\'accueil, place Mariacki 7 ; entrée des visiteurs par la porte latérale sud. Venir tôt pour être bien placés.',A('Site officiel','https://mariacki.com/en/tours-of-the-basilica-2/'),0,'mariacki'],
 ['11:50','Ouverture du retable de Veit Stoss','Du lundi au samedi seulement. Juste après, à midi, le hejnał retentit depuis la plus haute tour.','',1,''],
 ['12:30','Déjeuner pierogi','Milkbar Tomasza (rue Św. Tomasza), un bar à lait remis au goût du jour, ou Pierogarnia Krakowiacy.','',0,'milkbar'],
@@ -428,8 +430,8 @@ jeudi:[
 ['16:30','Patinoire Ice Park, parc Jordan','La plus grande patinoire en plein air de Pologne : une grande piste et une allée de glace de 360 m qui serpente entre les arbres, éclairée à la nuit tombée. Location de patins sur place, ouvert jusqu\'à 21h en semaine. Tout près, la statue de Wojtek, l\'ours soldat.','',1,'ice'],
 ['18:00','Tram retour vers la Vieille Ville','Environ 20 min jusqu\'à l\'hôtel.','',0,''],
 ['18:30','Sacs récupérés, check-in à l\'hôtel','Pas de réception : les infos d\'accès arrivent par mail en début d\'après-midi.','',0,'hotel'],
-['19:15','Marché de Noël du Rynek, de nuit','Une centaine de chalets autour de la halle aux draps. Les échoppes d\'objets ferment avant les stands de nourriture : on y passe avant le dîner.',A('Infos marché','https://www.inyourpocket.com/krakow/market-square-christmas-fair_3364e'),1,'rynek'],
-['20:30','Dîner au Hard Rock Cafe','Pl. Mariacki 9, juste à côté de la basilique. Ouvert jusqu\'à minuit en semaine. Réserver pour 20h30 sur OpenTable.',A('Réserver','https://cafe.hardrock.com/krakow/'),0,'hardrock']
+['19:15','Marché de Noël du Rynek, balade et dîner sur place','Une centaine de chalets autour de la halle aux draps. Les échoppes d\'objets ferment avant les stands de nourriture : on fait le tour des chalets d\'abord, puis on dîne debout. À goûter : oscypek grillé (fromage fumé des montagnes) avec confiture d\'airelles, pierogi, kiełbasa grillée, placki (galettes de pommes de terre), pain d\'épices de Toruń, et un grzaniec (vin chaud) ou du miód pitny chaud (hydromel). Les grands stands avec tables et chauffage sont côté halle aux draps. Paiement par carte presque partout, prévoir quelques złotys au cas où.',A('Infos marché','https://www.inyourpocket.com/krakow/market-square-christmas-fair_3364e'),1,'rynek'],
+['20:45','Pour finir, si le froid gagne','Un dernier verre au chaud au Hard Rock Cafe, pl. Mariacki 9, au pied de la basilique (ouvert jusqu\'à minuit), ou retour à l\'hôtel à 10 min à pied.','',0,'hardrock']
 ],
 vendredi:[
 ['08:45','Petit-déjeuner tranquille','Charlotte, pl. Szczepański 2 (10 min à pied), ou un café près de l\'hôtel. Prévoir de l\'eau et un en-cas pour la journée.','',0,'charlotte'],
@@ -477,7 +479,7 @@ const pin='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor
 const nav='<svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M3 11l18-8-8 18-2-8z"/></svg>';
 
 const meta={
-jeudi:{d:new Date(2026,11,17),lab:'Jeu. 17',title:'La Vieille Ville et le Wawel',lead:'Atterrissage à 9h20, sacs déposés vers 10h15, puis tout à pied : le retable s\'ouvre à 11h50, le Wawel passe tant qu\'il fait jour, la patinoire du parc Jordan à la nuit tombée, puis le marché de Noël et le Hard Rock.',pics:['wawel','florian','mariacki','mariackiIn','jordan','jarmark'],note:''},
+jeudi:{d:new Date(2026,11,17),lab:'Jeu. 17',title:'La Vieille Ville et le Wawel',lead:'Atterrissage à 9h20, sacs déposés vers 10h15, puis tout à pied : le retable s\'ouvre à 11h50, le Wawel passe tant qu\'il fait jour, la patinoire du parc Jordan à la nuit tombée, puis dîner sur le marché de Noël.',pics:['wawel','florian','mariacki','mariackiIn','jordan','jarmark'],note:''},
 vendredi:{d:new Date(2026,11,18),lab:'Ven. 18',title:'Auschwitz-Birkenau',lead:'Départ à 10h30 avec VIP Poland, retour estimé entre 17h30 et 18h. La soirée reste volontairement calme, près de l\'hôtel : la visite est éprouvante.',pics:['birkenau'],note:'Si le retour se fait plus tôt que prévu, l\'exposition des szopki (voir dimanche) peut se glisser ici : elle ferme à 18h.'},
 samedi:{d:new Date(2026,11,19),lab:'Sam. 19',title:'Zakrzówek, Kazimierz et la mine de sel',lead:'Le lac de Zakrzówek tôt le matin, brunch et balade à Kazimierz, train de 14:08 pour Wieliczka et visite à 15:15, retour vers 19h, puis les bars de Kazimierz : le meilleur soir de la semaine pour y sortir.',pics:['kinga','zakrzowek','szeroka','nowy'],note:'La photo de Zakrzówek date de l\'été : en décembre, la baignade est fermée. Les musées juif de Galicie et ethnographique sautent ce matin-là, faute de temps.'},
 dimanche:{d:new Date(2026,11,20),lab:'Dim. 20',title:'Rynek souterrain, Harry Potter et derniers chalets',lead:'Une journée qui ne quitte pas la vieille ville, à cinq minutes de la gare : Rynek souterrain le matin, café Harry Potter et szopki l\'après-midi, un dernier vin chaud avant le train de 17:36.',pics:['szopka','jarmark'],note:'Le retable de Notre-Dame reste ouvert le dimanche à partir de 14h10, si vous voulez le revoir en passant sur le Rynek.'}
@@ -686,13 +688,14 @@ const places=[
 ['Polonais','Starka','Cuisine polonaise et vodkas maison à Kazimierz, rue Józefa.','Starka restaurant, Józefa, Kraków',''],
 ['Petit-déj','Le Scandale','Pl. Nowy 9, cour intérieure sous verrière, ouvert dès 9h.','Le Scandale, Plac Nowy 9, Kraków','https://scandalegarden.pl'],
 ['Harry Potter','Dziórawy Kocioł','Le Chaudron Baveur : bièraubeurre, potions et pierogi. Grodzka 50/1.','Dziórawy Kocioł, Grodzka 50, Kraków','https://www.inyourpocket.com/krakow/dziorawy-kociol_167928v'],
+['Souvenirs','Galeria Bukowski','Peluches faites main, dont de très jolis dragons du Wawel. Floriańska 12/2 et Sienna 1 (lun.-jeu. 11h-19h, ven.-sam. 10h-19h, dim. 10h-18h).','Galeria Bukowski, Floriańska 12, Kraków',''],
 ['Burgers','Hard Rock Cafe','Au pied de la basilique, pl. Mariacki 9. 10h-minuit, 1h le week-end.','Hard Rock Cafe, Plac Mariacki 9, Kraków','https://cafe.hardrock.com/krakow/'],
 ['Bar','Alchemia','Le bar mythique de Kazimierz, bougies et vieux meubles. Estery 5.','Alchemia, Estery 5, Kraków',''],
 ['Bar','Singer','Tables faites de vieilles machines à coudre. Izaaka 1.','Singer, Izaaka 1, Kraków',''],
 ['Souvenirs','Kobalt','Céramique de Bolesławiec peinte à la main, qui passe au lave-vaisselle. Grodzka 62, 10h-18h.','Kobalt, Grodzka 62, Kraków','https://kobalt.com.pl']];
 document.getElementById('ag').innerHTML=places.map(([k,n,p,q,u])=>`<div class="ac"><div class="k">${k}</div><h3>${n}</h3><p>${p}</p><div class="chips"><a class="go" href="${M(q)}" target="_blank" rel="noopener">Y aller</a>${u?A('Site',u):''}</div></div>`).join('');
 
-const todo=['Faire l\'enregistrement en ligne de l\'hôtel (obligatoire, pas de réception)','Réserver Kiss & Store pour jeudi (10h15 → 18h) et dimanche (10h → 17h10)','Acheter les billets du Wawel pour les salles d\'État, jeudi vers 14h50','Réserver le Hard Rock jeudi 20h30, U Babci Maliny vendredi 19h30, un restaurant à Kazimierz samedi 19h30','Demander à VIP Poland le point de rendez-vous attribué pour vendredi','Installer Jakdojade, Koleo et Bolt','Mettre les deux pièces d\'identité dans le sac de vendredi','Prévoir chaussures confortables et une couche chaude pour la mine samedi'];
+const todo=['Faire l\'enregistrement en ligne de l\'hôtel (obligatoire, pas de réception)','Réserver Kiss & Store pour jeudi (10h15 → 18h) et dimanche (10h → 17h10)','Acheter les billets du Wawel pour les salles d\'État, jeudi vers 14h50','Réserver U Babci Maliny vendredi 19h30, un restaurant à Kazimierz samedi 19h30','Demander à VIP Poland le point de rendez-vous attribué pour vendredi','Installer Jakdojade, Koleo et Bolt','Mettre les deux pièces d\'identité dans le sac de vendredi','Prévoir chaussures confortables et une couche chaude pour la mine samedi'];
 
 const cats=['Tout',...new Set(places.map(p=>p[0]))];
 const af=document.getElementById('afilters'),ag=document.getElementById('ag');
