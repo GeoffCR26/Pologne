@@ -91,7 +91,7 @@ section{padding-block:40px}
 <p>Marché de Noël, Wawel, Kazimierz, mine de sel et une journée à Auschwitz-Birkenau.</p></div>
 </div>
 <div class="facts">
-<div class="fact"><small>Aller · jeu. 17</small><b>07:05 → 09:20</b><span>Paris CDG → Kraków</span></div>
+<div class="fact"><small>Aller · jeu. 17</small><b>Dérouté</b><span>Ostrava, puis bus jusqu'à Kraków</span></div>
 <div class="fact"><small>Hôtel</small><b>Près de la gare</b><span>Check-in 15h · check-out 11h</span></div>
 <div class="fact"><small>Ven. 18</small><b>Auschwitz 10:30</b><span>VIP Poland, visite avec transport</span></div>
 <div class="fact"><small>Sam. 19</small><b>Wieliczka 15:15</b><span>Trajet touristique</span></div>
@@ -217,10 +217,10 @@ section{padding-block:40px}
 @media(max-width:520px){.tickets{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="trains"><div class="wrap">
-<div class="sec-h"><div><h2>Trains et transports</h2><p>Ligne SKA1 aéroport → Kraków Główny → Wieliczka, un départ toutes les 30 min en journée.</p></div>
+<div class="sec-h"><div><h2>Trains et transports</h2><p>Tous les trams et trains qui restent, avec l'arrêt de départ et d'arrivée. Lignes de tram à confirmer le jour même dans Jakdojade (travaux possibles). Tickets de tram à valider en montant.</p></div>
 <div class="acts"><a class="btn sm" href="https://koleo.pl/en/" target="_blank" rel="noopener">Koleo</a><a class="btn sm" href="https://jakdojade.pl/" target="_blank" rel="noopener">Jakdojade</a></div></div>
 <div class="tg" id="tg"></div>
-<p class="small">Horaires relevés sur Koleo le dimanche 13 décembre, juste après le passage aux horaires d'hiver : à revérifier la veille dans l'appli, surtout pour jeudi. Billets de train à l'automate en gare ou dans le train (espèces ou carte), auprès du contrôleur ou dans Koleo. Bagages gratuits.</p>
+<p class="small">Horaires relevés sur Koleo le dimanche 13 décembre, juste après le passage aux horaires d'hiver : à revérifier la veille dans l'appli. Billets de train à l'automate en gare ou dans le train (espèces ou carte), auprès du contrôleur ou dans Koleo. Bagages gratuits.</p>
 <div class="tk" style="margin-top:14px"><b style="font-size:20px">Réserver dans Koleo</b><span style="display:block;margin-top:6px;line-height:1.6">Noms exacts des gares à taper :<br>
 • <strong>Kraków Lotnisko</strong> pour l'aéroport (tapez « Lotnisko », « aéroport » en polonais)<br>
 • <strong>Kraków Główny</strong> pour la gare centrale<br>
@@ -413,63 +413,54 @@ const A=(t,u)=>`<a class="btn sm" href="${u}" target="_blank" rel="noopener">${t
 /* ---------- Programme : [heure, titre, détail, liens, clé, lieu] ---------- */
 const days={
 jeudi:[
-['09:20','Atterrissage à Kraków Balice','Bagages cabine seulement, sortie rapide. La gare est reliée au terminal par une passerelle couverte, derrière le parking à étages.','',0,'lotnisko'],
-['09:47','Train SKA1 vers Kraków Główny (arrivée ~10:05)','Plan B : 10:17. Billet 20 PLN par personne, à l\'automate du quai ou dans le train.',A('Train de l\'aéroport','https://krakowairport.pl/en/train-en'),1,'glowny'],
-['10:15','Sacs chez Kiss & Store','Radziwiłłowska 26A, à 5 min de la gare et 200 m de l\'hôtel.','',0,'kiss'],
-['10:30','Barbacane, porte Saint-Florian, rue Floriańska','La seule porte conservée sur les huit de l\'enceinte médiévale ; la rue ouvre la Voie royale jusqu\'au Rynek.','',0,'florian'],
-['10:45','Café chez Jama Michalika','Floriańska 45. Décor Belle Époque, ancien repaire de la bohème « Jeune Pologne ». Ouvert dès 9h.',A('Site','https://www.jamamichalika.pl'),0,'jama'],
-['11:10','Galeria Bukowski, rue Floriańska','Floriańska 12, sur le chemin de la basilique. La boutique des peluches Bukowski, marque suédoise fondée par une famille polonaise : ours, et surtout des dragons du Wawel bien plus jolis que ceux des chalets. Horaires de cette boutique non trouvés : celle de la rue Sienna (n° 1, juste à côté de la basilique) ouvre à 11h en semaine, jusqu\'à 19h. Si c\'est fermé, on y repasse dimanche.',A('Infos','https://www.inyourpocket.com/krakow/Galeria-Bukowski_20316v'),0,'bukowski'],
-['11:30','Basilique Notre-Dame','Billets au point d\'accueil, place Mariacki 7 ; entrée des visiteurs par la porte latérale sud. Venir tôt pour être bien placés.',A('Site officiel','https://mariacki.com/en/tours-of-the-basilica-2/'),0,'mariacki'],
-['11:50','Ouverture du retable de Veit Stoss','Du lundi au samedi seulement. Juste après, à midi, le hejnał retentit depuis la plus haute tour.','',1,''],
-['12:30','Déjeuner pierogi','Milkbar Tomasza (rue Św. Tomasza), un bar à lait remis au goût du jour, ou Pierogarnia Krakowiacy.','',0,'milkbar'],
-['13:30','Voie royale : Grodzka puis Kanonicza','La descente vers le Wawel par deux des plus belles rues de la vieille ville.','',0,'kanonicza'],
-['13:45','Cathédrale du Wawel','Lun.-sam. 9h-16h en hiver. Tombeaux royaux, chapelle Sigismond, cloche Sigismond de 2,60 m. Caisse face à la cathédrale.',A('Horaires','https://www.katedra-wawelska.pl/en/?p=30'),1,'katedra'],
-['14:50','Château : salles d\'État et tentes ottomanes','Dernière entrée à 15:10 d\'octobre à décembre. Billet horodaté à réserver en ligne.',A('Billets Wawel','https://wawel.krakow.pl/en/what-to-see'),0,'zamek'],
-['15:45','Coucher de soleil sur la Vistule, puis le dragon','Depuis les remparts, puis la statue du dragon au pied de la colline, qui crache du feu à intervalles réguliers (fonctionnement à vérifier en hiver).','',0,'smok'],
-['16:15','Tram vers le parc Jordan','Environ 15 min ; le bouton « Y aller » de la patinoire donne le tram exact. Ticket 30 min à 6 PLN. À pied, compter 30 min par les Planty.','',0,''],
-['16:30','Patinoire Ice Park, parc Jordan','La plus grande patinoire en plein air de Pologne : une grande piste et une allée de glace de 360 m qui serpente entre les arbres, éclairée à la nuit tombée. Location de patins sur place, ouvert jusqu\'à 21h en semaine. Tout près, la statue de Wojtek, l\'ours soldat.','',1,'ice'],
-['18:00','Tram retour vers la Vieille Ville','Environ 20 min jusqu\'à l\'hôtel.','',0,''],
-['18:30','Sacs récupérés, check-in à l\'hôtel','Pas de réception : les infos d\'accès arrivent par mail en début d\'après-midi.','',0,'hotel'],
-['19:15','Marché de Noël du Rynek, balade et dîner sur place','Une centaine de chalets autour de la halle aux draps. Les échoppes d\'objets ferment avant les stands de nourriture : on fait le tour des chalets d\'abord, puis on dîne debout. À goûter : oscypek grillé (fromage fumé des montagnes) avec confiture d\'airelles, pierogi, kiełbasa grillée, placki (galettes de pommes de terre), pain d\'épices de Toruń, et un grzaniec (vin chaud) ou du miód pitny chaud (hydromel). Les grands stands avec tables et chauffage sont côté halle aux draps. Paiement par carte presque partout, prévoir quelques złotys au cas où.',A('Infos marché','https://www.inyourpocket.com/krakow/market-square-christmas-fair_3364e'),1,'rynek'],
-['20:45','Pour finir, si le froid gagne','Un dernier verre au chaud au Hard Rock Cafe, pl. Mariacki 9, au pied de la basilique (ouvert jusqu\'à minuit), ou retour à l\'hôtel à 10 min à pied.','',0,'hardrock']
+["~13:00","Déroutés sur Ostrava","Le vol s'est posé à Ostrava, en Tchéquie, et easyJet a affrété des bus vers Cracovie. Garder les cartes d'embarquement et les tickets de caisse pour la demande de remboursement.","",0,""],
+["~15:00","Bus Ostrava → Cracovie","Environ 190 km, un peu moins de 3 heures de route.","",0,""],
+["~18:00","Arrivée à Cracovie","","",0,"glowny"],
+["18:10","Les deux boutiques Bukowski, avec les valises","Floriańska 12, puis Sienna 1 à côté de la basilique : les dragons du Wawel en peluche.",A("Infos","https://www.inyourpocket.com/krakow/Galeria-Bukowski_20316v"),1,"bukowski"],
+["18:45","Check-in à l'hôtel","","",0,"hotel"],
+["19:15","Marché de Noël du Rynek","Les chalets autour de la halle aux draps, et le dîner sur les stands.",A("Infos marché","https://www.inyourpocket.com/krakow/market-square-christmas-fair_3364e"),1,"rynek"],
+["20:30","Grand-Place et basilique Notre-Dame de nuit","La place illuminée et les deux tours de la basilique, d'où sonne le hejnał à chaque heure.","",0,"mariacki"],
+["21:00","Porte Saint-Florian, puis retour à l'hôtel","La porte et la barbacane illuminées, au bout de la rue Floriańska.","",0,"florian"]
 ],
 vendredi:[
-['08:45','Petit-déjeuner tranquille','Charlotte, pl. Szczepański 2 (10 min à pied), ou un café près de l\'hôtel. Prévoir de l\'eau et un en-cas pour la journée.','',0,'charlotte'],
-['09:45','Confirmer le point de rendez-vous','Trois points : ul. Pawia 18a (arrêt Kiss & Ride), Wielopole 2 ou Starowiślna 65. Pawia et Wielopole sont à 5-10 min de l\'hôtel. VIP Poland : +48 535 820 820.','',0,'pawia'],
-['10:15','Au point de rendez-vous','Pièces d\'identité en main. Le billet d\'entrée au musée est remis le jour même.','',0,'wielopole'],
-['10:30','Départ en minibus','Chauffeur anglophone, environ 1h15 à 1h30 de route jusqu\'à Oświęcim.','',1,''],
-['~12:00','Auschwitz I, puis Birkenau','Visite libre avec un livret en français, entrée des deux camps incluse. Les contrôles d\'entrée peuvent prendre 30 à 45 min : venir avec un petit sac.',A('Mémorial','https://www.auschwitz.org/en/'),1,'auschwitz'],
-['~17:45','Retour à Kraków','Dépose au point de départ. Heure estimée d\'après la durée habituelle de ces excursions (6 à 7h30) : la demander au chauffeur.','',0,''],
-['19:30','Dîner chez U Babci Maliny','Cuisine polonaise de grand-mère, souvent citée pour ses pierogi. Une salle rue Szpitalna, à quelques minutes de l\'hôtel. Réserver.','',0,'babci'],
-['21:00','Vin chaud au marché du Mały Rynek','Petit marché d\'artisanat et de design polonais, plus calme que le grand. Ouvert jusqu\'à 22h au moins.',A('Infos','https://www.inyourpocket.com/krakow/christmas-market-on-maly-rynek_31129e'),0,'maly']
+["08:30","Petit-déjeuner au Starbucks","","",0,""],
+["09:45","Rendez-vous VIP Poland, ul. Pawia 18A","Départ du bus à 10h00.","",0,"pawia"],
+["~11:30","Tour historique en bus","La rampe juive (Judenrampe), le site de la première chambre à gaz provisoire, le tour de Birkenau et l'ancienne cantine SS.","",0,""],
+["~12:15","Auschwitz I, puis Birkenau","Visite libre avec le livret en français, environ 2h30 pour les deux camps.",A("Musée","https://www.auschwitz.org/en/"),1,"auschwitz"],
+["~17:30","Retour rue Pawia, passage à l'hôtel","","",0,"hotel"],
+["~17:50","À pied jusqu'au Wawel par la rue Kanonicza","Environ 25 min en longeant les Planty, puis la rue Kanonicza illuminée, la plus belle rue du quartier.",A("Itinéraire à pied","https://www.google.com/maps/dir/?api=1&origin=50.0630%2C19.9460&destination=Smok%20Wawelski%2C%20Krak%C3%B3w&travelmode=walking&waypoints=Kanonicza%201%2C%20Krak%C3%B3w%7CZamek%20Kr%C3%B3lewski%20na%20Wawelu%2C%20Krak%C3%B3w"),0,"kanonicza"],
+["18:15","Colline du Wawel de nuit","Les remparts, la cathédrale et le château illuminés, la vue sur la Vistule. Colline accessible gratuitement jusqu'à 20h ; la cour à arcades ferme peut-être plus tôt.","",1,"zamek"],
+["18:50","Le dragon au bord de la Vistule","Redescente côté fleuve jusqu'à la statue du dragon.","",0,"smok"],
+["19:00","Tram vers le parc Jordan","Environ 15 à 20 min depuis l'arrêt Wawel ; valider les tickets en montant.",A("Trajet en tram","https://www.google.com/maps/dir/?api=1&origin=Smok%20Wawelski%2C%20Krak%C3%B3w&destination=Ice%20Park%2C%20Park%20Jordana%2C%20Krak%C3%B3w&travelmode=transit"),0,""],
+["19:20","Patinoire Ice Park","Une grande piste et une allée de glace de 360 m entre les arbres, éclairée. Ouverte jusqu'à 22h le vendredi. Entrée et location de patins sur place.","",1,"ice"],
+["~21:00","Tram retour et dîner près de l'hôtel","Les restaurants du centre servent jusqu'à 22h-23h ; sinon des plats à emporter.",A("Trajet retour","https://www.google.com/maps/dir/?api=1&origin=Ice%20Park%2C%20Park%20Jordana%2C%20Krak%C3%B3w&destination=50.0630%2C19.9460&travelmode=transit"),0,"hotel"]
 ],
 samedi:[
-['08:30','Tram vers Zakrzówek','Tram 52 jusqu\'à l\'arrêt Norymberska, environ 25 min ; le bouton « Y aller » du parc donne le tram exact. Ticket 60 min à 8 PLN. Le jour se lève vers 7h40.','',0,''],
-['09:00','Parc de Zakrzówek','Ancienne carrière de calcaire inondée : eau turquoise et falaises. Baignade fermée l\'hiver, belvédères accessibles. Une boucle de 3,5 km prend environ une heure.','',1,'zakrzowek'],
-['10:15','Tram vers Kazimierz','Environ 20 min, itinéraire du moment dans Jakdojade. Ticket 60 min à 8 PLN.','',0,''],
-['10:45','Brunch au Scandale','Pl. Nowy 9. Cour intérieure sous verrière, petit-déjeuner servi jusqu\'à midi environ.',A('Site','https://scandalegarden.pl'),0,'scandale'],
-['11:45','Rue Szeroka et Vieille Synagogue','Szeroka 24. Le plus ancien édifice juif conservé de Pologne, aujourd\'hui musée. 9h-17h, 18 PLN. La synagogue Remu\'h est fermée le samedi.','',0,'stara'],
-['12:45','Place Nowy : brocante et zapiekanka','Vieux appareils photo, médailles et cartes postales le week-end. La zapiekanka, demi-baguette gratinée, est la spécialité de la rotonde.','',0,'nowy'],
-['13:10','Église de la Fête-Dieu et place Wolnica','Avec l\'ancien hôtel de ville de Kazimierz sur la place.','',0,'bozego'],
-['13:30','Tram ou Bolt jusqu\'à Kraków Główny','Environ 15 min ; itinéraire du moment dans Jakdojade. Être en gare à 13:55.','',0,'glowny'],
-['14:08','Train SKA1 vers Wieliczka Rynek-Kopalnia (arrivée ~14:33)','Descendre au terminus. Plan B : 13:38, le 14:38 serait trop juste.','',1,''],
-['14:35','À pied jusqu\'au puits Daniłowicz','ul. Daniłowicza 10, environ 10 min. Arriver un quart d\'heure avant, voucher prêt.','',0,'danilowicz'],
-['15:15','Mine de sel, trajet touristique','2 à 3 h, environ 3 km de galeries et 800 marches, de 64 à 135 m sous terre, 14 à 16 °C. Point d\'orgue : la chapelle Sainte-Kinga, sculptée dans le sel. Remontée en ascenseur.',A('Site officiel','https://www.kopalnia.pl'),1,''],
-['18:41','Train retour vers Kraków Główny (arrivée ~19:05)','Suivant à 19:11 si l\'ascenseur a fait attendre.','',1,''],
-['19:30','Dîner à Kazimierz','Starka (cuisine polonaise et vodkas maison) ou Pierogi MR pour rester simple. Réserver un samedi soir.','',0,'starka'],
-['21:30','Tournée des bars','Alchemia (Estery 5, bougies et vieux meubles), Singer (Izaaka 1, tables en machines à coudre), Eszeweria (rue Józefa), Mleczarnia. Zapiekanka de minuit pour finir, puis 20 min à pied ou Bolt jusqu\'à l\'hôtel.','',0,'alchemia']
+["09:30","Tram 52 (ou 12) : Poczta Główna → Norymberska","Arrêt Poczta Główna, à 5 min à pied de l'hôtel, direction Czerwone Maki P+R. Descendre à Norymberska, environ 25 min. Ticket 60 min à 8 PLN, à valider en montant. Petit-déjeuner à emporter.","",0,""],
+["10:00","Lac de Zakrzówek, boucle courte","Ancienne carrière de calcaire inondée : eau turquoise et falaises. Baignade fermée l'hiver ; on va jusqu'aux belvédères et on revient, environ 45 min. Gratuit.","",1,"zakrzowek"],
+["10:50","Tram 52 (ou 12) : Norymberska → Stradom","Dans l'autre sens (direction Os. Piastów pour le 52), environ 15 min. Ticket 30 min à 6 PLN. De l'arrêt Stradom, 7 min à pied jusqu'à l'église de la Fête-Dieu.","",0,""],
+["11:10","Église de la Fête-Dieu et place Wolnica","L'église gothique et l'ancien hôtel de ville de Kazimierz.","",0,"bozego"],
+["11:35","Rue Szeroka et Vieille Synagogue","Szeroka 24. Le plus ancien édifice juif conservé de Pologne, aujourd'hui musée : environ 18 PLN, paiement sur place. La synagogue Remu'h, elle, est fermée le samedi. On traverse les ruelles du quartier pour y aller.","",0,"stara"],
+["12:20","Place Nowy : brocante et déjeuner","Brocante le week-end : vieux appareils photo, médailles, cartes postales. Déjeuner : la zapiekanka de la rotonde, ou un resto du quartier sans réservation.","",0,"nowy"],
+["13:30","Tram 3, 24 ou 52 : Starowiślna → Poczta Główna","Arrêt Starowiślna à 8 min à pied de la place Nowy, direction nord. Environ 5 min de tram, puis 8 min à pied jusqu'au hall de Kraków Główny. Ticket 30 min à 6 PLN. Être en gare à 13:55 ; sinon Bolt, environ 10 min.","",0,"glowny"],
+["14:08","Train SKA1 : Kraków Główny → Wieliczka Rynek-Kopalnia (arrivée ~14:33)","Descendre au terminus. Plan B : 13:38, le 14:38 serait trop juste. Billet dans Koleo, rien à valider.","",1,""],
+["14:35","À pied jusqu'au puits Daniłowicz","ul. Daniłowicza 10, environ 10 min. Arriver un quart d'heure avant, voucher prêt.","",0,"danilowicz"],
+["15:15","Mine de sel, trajet touristique","2 à 3 h, environ 3 km de galeries et 800 marches, de 64 à 135 m sous terre, 14 à 16 °C. Point d'orgue : la chapelle Sainte-Kinga, sculptée dans le sel.",A("Site","https://www.wieliczka-saltmine.com/"),1,"danilowicz"],
+["18:41","Train SKA1 : Wieliczka Rynek-Kopalnia → Kraków Główny (arrivée ~19:05)","Suivant à 19:11 si l'ascenseur a fait attendre.","",1,""],
+["19:30","Dîner à Kazimierz, sans réservation","Aller : tram 3, 24 ou 52 de Poczta Główna à Starowiślna, direction sud, environ 5 min (ou 20 min à pied). Un samedi soir, les restos réputés comme Starka sont souvent complets sans réservation. Plus sûr : Pierogi MR (comptoir, rapide), les food trucks de la place Nowy, ou une zapiekanka.","",0,"nowy"],
+["21:00","Tournée des bars de Kazimierz","Alchemia (Estery 5, bougies et vieux meubles), Singer (Izaaka 1, tables en machines à coudre), Eszeweria (rue Józefa, ambiance salon) et Mleczarnia juste en face. Retour : à pied, environ 25 min jusqu'à l'hôtel, tram de nuit 69 de Starowiślna à Poczta Główna, ou Bolt.","",1,"alchemia"]
 ],
 dimanche:[
-['09:00','Petit-déjeuner, valises bouclées','Check-out avant 11h.','',0,''],
-['10:00','Check-out et sacs chez Kiss & Store','Vérifier à la réservation leur heure de fermeture le dimanche.','',0,'kiss'],
-['10:30','Rynek souterrain','Sous la place du marché : les rues et échoppes médiévales mises au jour, en multimédia. Ouvert le dimanche de 10h à 20h, environ 40 PLN, compter 1h15. Billet horodaté en ligne conseillé.',A('Site','https://www.muzeumkrakowa.pl/en/branches/rynek-underground'),1,'podziemia'],
-['12:00','Halle aux draps et Planty','Les stands de la halle aux draps (Sukiennice) pour les souvenirs, puis un tour du parc des Planty qui encercle la vieille ville.','',0,'rynek'],
-['13:00','Déjeuner au Chaudron Baveur','Dziórawy Kocioł, Grodzka 50/1. Café Harry Potter en sous-sol, entrée discrète signalée par un hibou sculpté. Bièraubeurre sans alcool, jus de citrouille, potions fumantes, mais aussi pierogi et sandwiches.',A('Fiche','https://www.inyourpocket.com/krakow/dziorawy-kociol_167928v'),1,'kociol'],
-['14:15','Exposition des szopki','Palais Krzysztofory, Rynek Główny 35. Les crèches du 84e concours, du 9 décembre au 28 février, 10h-18h. Une tradition qu\'on ne voit qu\'ici.',A('Musée de Cracovie','https://muzeumkrakowa.pl/en/exhibitions/nativity-scenes-at-krzysztofory-palace'),0,'krzysztofory'],
-['15:15','Dernier tour du marché et souvenirs','Céramique de Bolesławiec chez Kobalt (Grodzka 62), artisanat chez Cepelix, oscypek et vin chaud sur le Rynek, qui s\'illumine vers 15h45.',A('Kobalt','https://kobalt.com.pl'),0,'kobalt'],
-['17:10','Sacs récupérés, 5 min à pied jusqu\'à la gare','','',0,'glowny'],
-['17:36','Train SKA1 vers l\'aéroport (arrivée ~17:53)','Plan B : 18:06, arrivée ~18:23. Billet 20 PLN. Avec des bagages cabine, 2h30 avant le vol suffisent.','',1,'lotnisko'],
-['20:30','Vol vers Paris CDG','Arrivée 22:55.','',1,'']
+["08:30","Grasse matinée et petit-déjeuner","Valises bouclées tranquillement.","",0,""],
+["10:15","Check-out et sacs chez Kiss & Store","Check-out avant 11h. Casiers automatiques à 200 m de l'hôtel, paiement par carte.","",0,"kiss"],
+["10:45","Halle aux draps, Planty et souvenirs","Les stands de souvenirs et d'ambre sous les arcades de la halle aux draps, un tour du parc des Planty, la céramique de Kobalt (Grodzka 62) et les chalets de jour.","",0,"rynek"],
+["12:15","Déjeuner au café Harry Potter","Dziórawy Kocioł, Grodzka 50/1. En sous-sol, entrée discrète signalée par un hibou sculpté. Bièraubeurre sans alcool, jus de citrouille, potions fumantes, mais aussi pierogi et sandwiches.",A("Fiche","https://www.inyourpocket.com/krakow/dziorawy-kociol_167928v"),1,"kociol"],
+["13:15","Exposition des szopki","Palais Krzysztofory, Rynek Główny 35. Les crèches du concours de cette année, une tradition inscrite à l'UNESCO. Billet au guichet, ouvert de 10h à 18h.",A("Musée de Cracovie","https://muzeumkrakowa.pl/en/exhibitions/nativity-scenes-at-krzysztofory-palace"),0,"krzysztofory"],
+["14:00","Basilique Notre-Dame","Le dimanche, les visiteurs entrent à partir de 14h, après les messes, et le retable de Veit Stoss s'ouvre à 14h10. 20 zł par personne, billet au point d'accueil place Mariacki 7, entrée des visiteurs par la porte latérale.",A("Site officiel","https://mariacki.com/en/tours-of-the-basilica-2/"),1,"mariacki"],
+["14:45","Derniers chalets et vin chaud","Un dernier tour du marché et un vin chaud quand le Rynek s'illumine vers 15h45.",A("Infos marché","https://www.inyourpocket.com/krakow/market-square-christmas-fair_3364e"),0,"rynek"],
+["17:10","Sacs récupérés, 5 min à pied jusqu'à la gare","","",0,"glowny"],
+["17:36","Train SKA1 : Kraków Główny → Kraków Lotnisko (arrivée ~17:53)","Plan B : 18:06, arrivée ~18:23. Billet 20 PLN. Avec des bagages cabine, 2h30 avant le vol suffisent.","",1,"lotnisko"],
+["20:30","Vol vers Paris CDG","Arrivée 22:55.","",1,""]
 ]};
 const color={jeudi:'var(--d1)',vendredi:'var(--d2)',samedi:'var(--d3)',dimanche:'var(--d4)'};
 
@@ -479,10 +470,10 @@ const pin='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor
 const nav='<svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M3 11l18-8-8 18-2-8z"/></svg>';
 
 const meta={
-jeudi:{d:new Date(2026,11,17),lab:'Jeu. 17',title:'La Vieille Ville et le Wawel',lead:'Atterrissage à 9h20, sacs déposés vers 10h15, puis tout à pied : le retable s\'ouvre à 11h50, le Wawel passe tant qu\'il fait jour, la patinoire du parc Jordan à la nuit tombée, puis dîner sur le marché de Noël.',pics:['wawel','florian','mariacki','mariackiIn','jordan','jarmark'],note:''},
-vendredi:{d:new Date(2026,11,18),lab:'Ven. 18',title:'Auschwitz-Birkenau',lead:'Départ à 10h30 avec VIP Poland, retour estimé entre 17h30 et 18h. La soirée reste volontairement calme, près de l\'hôtel : la visite est éprouvante.',pics:['birkenau'],note:'Si le retour se fait plus tôt que prévu, l\'exposition des szopki (voir dimanche) peut se glisser ici : elle ferme à 18h.'},
-samedi:{d:new Date(2026,11,19),lab:'Sam. 19',title:'Zakrzówek, Kazimierz et la mine de sel',lead:'Le lac de Zakrzówek tôt le matin, brunch et balade à Kazimierz, train de 14:08 pour Wieliczka et visite à 15:15, retour vers 19h, puis les bars de Kazimierz : le meilleur soir de la semaine pour y sortir.',pics:['kinga','zakrzowek','szeroka','nowy'],note:'La photo de Zakrzówek date de l\'été : en décembre, la baignade est fermée. Les musées juif de Galicie et ethnographique sautent ce matin-là, faute de temps.'},
-dimanche:{d:new Date(2026,11,20),lab:'Dim. 20',title:'Rynek souterrain, Harry Potter et derniers chalets',lead:'Une journée qui ne quitte pas la vieille ville, à cinq minutes de la gare : Rynek souterrain le matin, café Harry Potter et szopki l\'après-midi, un dernier vin chaud avant le train de 17:36.',pics:['szopka','jarmark'],note:'Le retable de Notre-Dame reste ouvert le dimanche à partir de 14h10, si vous voulez le revoir en passant sur le Rynek.'}
+jeudi:{d:new Date(2026,11,17),lab:"Jeu. 17",title:"Déroutement, puis soirée de Noël",lead:"Avion dérouté sur Ostrava, bus jusqu'à Cracovie. Les deux boutiques Bukowski, le marché de Noël, la Grand-Place, la basilique et la porte Saint-Florian de nuit.",pics:["jarmark", "mariacki", "florian"],note:""},
+vendredi:{d:new Date(2026,11,18),lab:"Ven. 18",title:"Auschwitz-Birkenau, puis Wawel de nuit",lead:"Auschwitz et Birkenau avec VIP Poland, retour vers 17h30. Le soir, le Wawel illuminé par la rue Kanonicza, le dragon, puis la patinoire du parc Jordan.",pics:["birkenau", "wawel", "jordan"],note:""},
+samedi:{d:new Date(2026,11,19),lab:"Sam. 19",title:"Zakrzówek, Kazimierz et la mine",lead:"Le lac de Zakrzówek en fin de matinée (départ 9h30), Kazimierz sans courir, train de 14:08 pour la mine de sel, puis la tournée des bars de Kazimierz.",pics:["zakrzowek", "szeroka", "nowy", "kinga"],note:"Si la matinée prend du retard, c'est Zakrzówek qui saute en premier."},
+dimanche:{d:new Date(2026,11,20),lab:"Dim. 20",title:"Souvenirs, crèches et basilique",lead:"Une matinée tranquille, puis la vieille ville à pied : halle aux draps et souvenirs, café Harry Potter, szopki, la basilique Notre-Dame avec l'ouverture du retable à 14h10, et un dernier vin chaud avant le train de 17:36.",pics:["szopka", "mariackiIn", "jarmark"],note:"Horaires du dimanche à la basilique : à vérifier sur place."}
 };
 const keys=Object.keys(days);
 
@@ -675,7 +666,7 @@ const h=location.hash.slice(1);
 select(keys.includes(h)?h:(todayKey||'jeudi'));
 
 /* ---------- trains ---------- */
-const trains=[['Jeudi 17','09:47','Aéroport → Kraków Główny','Arrivée ~10:05 · plan B 10:17 · 20 PLN'],['Samedi 19','14:08','Kraków Główny → Wieliczka Rynek-Kopalnia','Arrivée ~14:33 · plan B 13:38 · ~10 PLN'],['Samedi 19','18:41','Wieliczka Rynek-Kopalnia → Kraków Główny','Arrivée ~19:05 · plan B 19:11 · ~10 PLN'],['Dimanche 20','17:36','Kraków Główny → Aéroport','Arrivée ~17:53 · plan B 18:06 · 20 PLN']];
+const trains=[["Samedi 19", "09:00", "Tram 52 ou 12 : Poczta Główna → Norymberska", "Direction Czerwone Maki P+R · ~25 min · ticket 60 min 8 PLN"], ["Samedi 19", "10:35", "Tram 52 ou 12 : Norymberska → Stradom", "Direction Os. Piastów (52) · ~15 min · ticket 30 min 6 PLN"], ["Samedi 19", "13:30", "Tram 3, 24 ou 52 : Starowiślna → Poczta Główna", "Direction nord · ~5 min + 8 min à pied jusqu'à la gare"], ["Samedi 19", "14:08", "Train SKA1 : Kraków Główny → Wieliczka Rynek-Kopalnia", "Arrivée ~14:33 · plan B 13:38 · ~10 PLN"], ["Samedi 19", "18:41", "Train SKA1 : Wieliczka Rynek-Kopalnia → Kraków Główny", "Arrivée ~19:05 · plan B 19:11 · ~10 PLN"], ["Samedi 19", "~19:15", "Tram 3, 24 ou 52 : Poczta Główna → Starowiślna", "Direction sud · ~5 min · ou 20 min à pied"], ["Samedi 19", "nuit", "Tram de nuit 69 : Starowiślna → Poczta Główna", "Ou 25 min à pied, ou Bolt"], ["Dimanche 20", "17:36", "Train SKA1 : Kraków Główny → Kraków Lotnisko", "Arrivée ~17:53 · plan B 18:06 · 20 PLN"]];
 document.getElementById('tg').innerHTML=trains.map(([d,t,r,m])=>`<div class="tc"><small>${d}</small><div class="big">${t}</div><div class="r">${r}</div><div class="m">${m}</div></div>`).join('');
 
 /* ---------- adresses ---------- */
@@ -695,7 +686,7 @@ const places=[
 ['Souvenirs','Kobalt','Céramique de Bolesławiec peinte à la main, qui passe au lave-vaisselle. Grodzka 62, 10h-18h.','Kobalt, Grodzka 62, Kraków','https://kobalt.com.pl']];
 document.getElementById('ag').innerHTML=places.map(([k,n,p,q,u])=>`<div class="ac"><div class="k">${k}</div><h3>${n}</h3><p>${p}</p><div class="chips"><a class="go" href="${M(q)}" target="_blank" rel="noopener">Y aller</a>${u?A('Site',u):''}</div></div>`).join('');
 
-const todo=['Faire l\'enregistrement en ligne de l\'hôtel (obligatoire, pas de réception)','Réserver Kiss & Store pour jeudi (10h15 → 18h) et dimanche (10h → 17h10)','Acheter les billets du Wawel pour les salles d\'État, jeudi vers 14h50','Réserver U Babci Maliny vendredi 19h30, un restaurant à Kazimierz samedi 19h30','Demander à VIP Poland le point de rendez-vous attribué pour vendredi','Installer Jakdojade, Koleo et Bolt','Mettre les deux pièces d\'identité dans le sac de vendredi','Prévoir chaussures confortables et une couche chaude pour la mine samedi'];
+const todo=["Billet de train Wieliczka pris pour 14:08 (Koleo : Kraków Główny → Wieliczka Rynek-Kopalnia)", "Voucher de la mine de sel prêt, rendez-vous au puits Daniłowicz vers 15h00", "Chaussures confortables et une couche chaude pour la mine (14 à 16 °C)", "Dimanche : check-out avant 11h, casiers Kiss & Store jusqu'à 17h10", "Billet de train pour l'aéroport, 17:36 dimanche (Kraków Główny → Kraków Lotnisko)", "Garder tous les tickets de caisse du déroutement pour easyJet"];
 
 const cats=['Tout',...new Set(places.map(p=>p[0]))];
 const af=document.getElementById('afilters'),ag=document.getElementById('ag');
@@ -705,11 +696,11 @@ af.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)renderP(b
 renderP('Tout');
 
 /* ---------- checklist ---------- */
-let saved={};try{saved=JSON.parse(localStorage.getItem('krk-check')||'{}')}catch(e){}
+let saved={};try{saved=JSON.parse(localStorage.getItem('krk-check2')||'{}')}catch(e){}
 const cl=document.getElementById('cl');
 cl.innerHTML=todo.map((t,i)=>`<li><label><input type="checkbox" id="c${i}"${saved['c'+i]?' checked':''}><span>${t}</span></label></li>`).join('');
 const prog=()=>{const n=Object.values(saved).filter(Boolean).length;document.getElementById('progBar').style.width=(n/todo.length*100)+'%';document.getElementById('clCount').textContent=n+' sur '+todo.length+' fait'+(n>1?'s':'')+' · les cases restent cochées sur ce téléphone.';};
-cl.addEventListener('change',e=>{saved[e.target.id]=e.target.checked;try{localStorage.setItem('krk-check',JSON.stringify(saved))}catch(err){}prog();});
+cl.addEventListener('change',e=>{saved[e.target.id]=e.target.checked;try{localStorage.setItem('krk-check2',JSON.stringify(saved))}catch(err){}prog();});
 prog();
 
 /* ---------- convertisseur (taux fixe, hors ligne) ---------- */
